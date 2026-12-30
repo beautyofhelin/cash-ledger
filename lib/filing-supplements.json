@@ -5,153 +5,251 @@
    "tags": [
     "cop:PaymentToAcquireProductiveAssetsAndInvestments"
    ],
-   "note": "ConocoPhillips cash-flow line 'Capital expenditures and investments'"
+   "note": "ConocoPhillips cash-flow line 'Capital expenditures and investments'",
+   "filingLines": [
+    "Capital expenditures and investments"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1163165/000116316526000045/cop-20260930.htm"
   },
   "PSX": {
    "tags": [
     "psx:CapitalExpendituresAndInvestments"
    ],
-   "note": "Phillips 66 cash-flow line 'Capital expenditures and investments'"
+   "note": "Phillips 66 cash-flow line 'Capital expenditures and investments'",
+   "filingLines": [
+    "Capital expenditures and investments"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1534701/000153470126000037/psx-20260930.htm"
   },
   "URI": {
    "tags": [
     "uri:PaymentsToAcquirePropertySubjectToOrAvailableForOperatingLease"
    ],
-   "note": "United Rentals purchases of rental equipment (primary capex line)"
+   "note": "United Rentals purchases of rental equipment (primary capex line)",
+   "filingLines": [
+    "Payments for purchases of rental equipment"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1067701/000106770126000034/uri-20260930.htm"
   },
   "CNH": {
    "tags": [
     "ledger:MappedCapitalSpending"
    ],
    "note": "CNH Industrial: 'Expenditures for property, plant and equipment and intangible assets' + 'Expenditures for assets under operating leases'.",
-   "url": "https://www.sec.gov/Archives/edgar/data/1567094/000156709426000022/cnhi-20260930"
+   "url": "https://www.sec.gov/Archives/edgar/data/1567094/000156709426000022/cnhi-20260930.htm",
+   "filingLines": [
+    "Expenditures for property, plant and equipment and intangible assets",
+    "Expenditures for assets under operating leases, net"
+   ]
   },
   "ABG": {
    "tags": [
     "ledger:MappedCapitalSpending"
    ],
    "note": "Asbury Automotive: 'Capital expenditures - excluding real estate' + 'Capital expenditures - real estate'.",
-   "url": "https://www.sec.gov/Archives/edgar/data/1144980/000114498026000112/abg-20260930"
+   "url": "https://www.sec.gov/Archives/edgar/data/1144980/000114498026000112/abg-20260930.htm",
+   "filingLines": [
+    "Capital expenditures\u2014excluding real estate",
+    "Capital expenditures\u2014real estate"
+   ]
   },
   "D": {
    "tags": [
     "d:PaymentsToAcquirePropertyPlantAndEquipmentIncludingNuclearFuel"
    ],
-   "note": "Dominion Energy plant construction and other property additions including nuclear fuel"
+   "note": "Dominion Energy plant construction and other property additions including nuclear fuel",
+   "filingLines": [
+    "Plant construction and other property additions (including nuclear fuel)"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/715957/000119312526440697/d-20260930.htm"
   },
   "TTE": {
    "tags": [
     "tot:PurchaseOfPropertyPlantAndEquipmentAndIntangibleAssets"
    ],
-   "note": "TotalEnergies 20-F cash-flow line 'Intangible assets and property, plant and equipment additions'"
+   "note": "TotalEnergies 20-F cash-flow line 'Intangible assets and property, plant and equipment additions'",
+   "filingLines": [
+    "Intangible assets and property, plant and equipment additions"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/879764/000110465926035876/tot-20251231x20f.htm"
   },
   "PDD": {
    "tags": [
     "pdd:PaymentsToAcquirePropertyEquipmentAndSoftwareAndIntangibleAssets"
    ],
-   "note": "PDD Holdings 20-F USD cash-flow line for PP&E and software"
+   "note": "PDD Holdings 20-F USD cash-flow line for PP&E and software",
+   "filingLines": [
+    "Purchase of property, equipment and software and intangible assets"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1737806/000110465926050727/pdd-20251231x20f.htm"
   },
   "BABA": {
    "tags": [
     "baba:PaymentsToAcquireLandUseRightsPropertyAndEquipment"
    ],
-   "note": "Alibaba 20-F USD convenience-translation cash-flow line for property & equipment"
+   "note": "Alibaba 20-F USD convenience-translation cash-flow line for property & equipment",
+   "filingLines": [
+    "Land use rights, property and equipment"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1577552/000119312526231755/baba-20260331.htm"
   },
   "INFY": {
    "tags": [
     "infy:PurchaseOfPropertyPlantAndEquipmentAndIntangiblesClassifiedAsInvestingActivities"
    ],
-   "note": "Infosys 20-F USD cash-flow line for PP&E and intangibles"
+   "note": "Infosys 20-F USD cash-flow line for PP&E and intangibles",
+   "filingLines": [
+    "Expenditure on property, plant and equipment and intangibles, net of sale proceeds"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1067491/000119312526270520/infy-20260331.htm"
   },
   "DEO": {
    "tags": [
     "deo:PurchaseOfPropertyPlantAndEquipmentAndComputerSoftware"
    ],
-   "note": "Diageo 20-F USD cash-flow line for PP&E and computer software"
+   "note": "Diageo 20-F USD cash-flow line for PP&E and computer software",
+   "filingLines": [
+    "Purchase of property, plant and equipment and computer software"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/835403/000162828026057529/deo-20260630.htm"
   },
   "VLO": {
    "tags": [
     "ledger:MappedCapitalSpending"
    ],
    "note": "Valero: consolidated cash-flow capital spending = 'Capital expenditures' (excluding VIEs) + 'Capital expenditures of VIEs' (Diamond Green Diesel and other VIEs) + 'Deferred turnaround and catalyst cost expenditures' (excluding VIEs) + 'Deferred turnaround and catalyst cost expenditures of DGD'. Excludes investments in nonconsolidated joint ventures and acquisitions. Matches the us-gaap:PaymentsToAcquireProductiveAssets totals for 2020-2024.",
-   "url": "https://www.sec.gov/Archives/edgar/data/1035002/000162828026067679/vlo-20260930.htm"
+   "url": "https://www.sec.gov/Archives/edgar/data/1035002/000162828026067679/vlo-20260930.htm",
+   "filingLines": [
+    "Capital expenditures (excluding variable interest entities (VIEs))",
+    "Capital expenditures of VIEs: Diamond Green Diesel Holdings LLC (DGD)",
+    "Capital expenditures of VIEs: Other VIEs",
+    "Deferred turnaround and catalyst cost expenditures (excluding VIEs)",
+    "Deferred turnaround and catalyst cost expenditures of DGD"
+   ]
   },
   "FCX": {
    "tags": [
     "ledger:MappedCapitalSpending"
    ],
    "note": "Freeport-McMoRan: sum of the five cash-flow 'Capital expenditures' lines by operation in the latest 10-Q; consolidated tag from the 10-K for fiscal years.",
-   "url": "https://www.sec.gov/Archives/edgar/data/831259/000083125926000051/fcx-20260930"
+   "url": "https://www.sec.gov/Archives/edgar/data/831259/000083125926000051/fcx-20260930.htm",
+   "filingLines": [
+    "Capital expenditures: U.S. copper mines",
+    "South America operations",
+    "Indonesia operations",
+    "Molybdenum mines",
+    "Other"
+   ]
   },
   "NEE": {
    "tags": [
     "ledger:MappedCapitalSpending"
    ],
    "note": "NextEra Energy: consolidated extension tag equal to FPL capital expenditures + NEER independent power and other investments + nuclear fuel purchases + other capital expenditures. The 2019 amount includes the Gulf Power acquisition and related capital expenditures line.",
-   "url": "https://www.sec.gov/Archives/edgar/data/753308/000075330826000081/nee-20260930"
+   "url": "https://www.sec.gov/Archives/edgar/data/753308/000075330826000081/nee-20260930.htm",
+   "filingLines": [
+    "Capital expenditures of FPL",
+    "Independent power and other investments of NEER",
+    "Nuclear fuel purchases",
+    "Other capital expenditures"
+   ]
   },
   "JLL": {
    "tags": [
     "ledger:MappedCapitalSpending"
    ],
    "note": "JLL: cash-flow line 'Net capital additions - property and equipment' (net of proceeds).",
-   "url": "https://www.sec.gov/Archives/edgar/data/1037976/000103797626000189/jll-20260930"
+   "url": "https://www.sec.gov/Archives/edgar/data/1037976/000103797626000189/jll-20260930.htm",
+   "filingLines": [
+    "Net capital additions \u2013 property and equipment"
+   ]
   },
   "PPC": {
    "tags": [
     "ledger:MappedCapitalSpending"
    ],
    "note": "Pilgrim's Pride: cash-flow line 'Acquisitions of property, plant and equipment' (company extension tag).",
-   "url": "https://www.sec.gov/Archives/edgar/data/0000802481/000080248126000081/ppc-20260927.htm"
+   "url": "https://www.sec.gov/Archives/edgar/data/802481/000080248126000081/ppc-20260927.htm",
+   "filingLines": [
+    "Acquisitions of property, plant and equipment"
+   ]
   },
   "O": {
    "tags": [
     "ledger:MappedCapitalSpending"
    ],
    "note": "Realty Income (REIT): 'Investment in real estate' (acquisitions and development) + 'Improvements to real estate, including leasing costs'. Includes property acquisitions. Excludes investments in unconsolidated entities and loans.",
-   "url": "https://www.sec.gov/Archives/edgar/data/726728/000072672826000059/o-20260930.htm"
+   "url": "https://www.sec.gov/Archives/edgar/data/726728/000072672826000059/o-20260930.htm",
+   "filingLines": [
+    "Investment in real estate",
+    "Improvements to real estate, including leasing costs"
+   ]
   },
   "PLD": {
    "tags": [
     "ledger:MappedCapitalSpending"
    ],
    "note": "Prologis (REIT): 'Real estate development' + 'Real estate acquisitions' + 'Tenant improvements and lease commissions on previously leased space' + 'Property improvements'. Includes property acquisitions. Excludes business acquisitions (Liberty, IPT, DCT, Duke transactions) and investments in unconsolidated entities.",
-   "url": "https://www.sec.gov/Archives/edgar/data/1045609/000119312526436160/pld-20260930.htm"
+   "url": "https://www.sec.gov/Archives/edgar/data/1045609/000119312526436160/pld-20260930.htm",
+   "filingLines": [
+    "Real estate development",
+    "Real estate acquisitions",
+    "Tenant improvements and lease commissions on previously leased space",
+    "Property improvements"
+   ]
   },
   "ABNB": {
    "tags": [
     "ledger:MappedCapitalSpending"
    ],
    "note": "Airbnb: 'Purchases of property and equipment' from the free-cash-flow reconciliation (not XBRL-tagged).",
-   "url": "https://www.sec.gov/Archives/edgar/data/1559720/000155972026000032/abnb-20260930"
+   "url": "https://www.sec.gov/Archives/edgar/data/1559720/000155972026000032/abnb-20260930.htm",
+   "filingLines": [
+    "Purchases of property and equipment"
+   ]
   },
   "APP": {
    "tags": [
     "ledger:MappedCapitalSpending"
    ],
    "note": "AppLovin: 'Purchase of property and equipment' from the free-cash-flow reconciliation (not XBRL-tagged).",
-   "url": "https://www.sec.gov/Archives/edgar/data/1751008/000175100826000069/app-20260930"
+   "url": "https://www.sec.gov/Archives/edgar/data/1751008/000175100826000069/app-20260930.htm",
+   "filingLines": [
+    "Purchase of property and equipment"
+   ]
   },
   "AMT": {
    "tags": [
     "ledger:MappedCapitalSpending"
    ],
    "note": "American Tower (REIT): 'Payments for purchase of property and equipment and construction activities' + 'Payments for acquisitions, net of cash acquired'. Includes acquisitions, which can include business combinations (for example CoreSite in 2021).",
-   "url": "https://www.sec.gov/Archives/edgar/data/1053507/000105350726000157/amt-20260930.htm"
+   "url": "https://www.sec.gov/Archives/edgar/data/1053507/000105350726000157/amt-20260930.htm",
+   "filingLines": [
+    "Payments for purchase of property and equipment and construction activities",
+    "Payments for acquisitions, net of cash acquired"
+   ]
   },
   "SPG": {
    "tags": [
     "ledger:MappedCapitalSpending"
    ],
    "note": "Simon Property Group (REIT): 'Capital expenditures, net' + 'Acquisitions'. Includes property acquisitions.",
-   "url": "https://www.sec.gov/Archives/edgar/data/1063761/000110465926123591/spg-20260930x10q.htm"
+   "url": "https://www.sec.gov/Archives/edgar/data/1063761/000110465926123591/spg-20260930x10q.htm",
+   "filingLines": [
+    "Capital expenditures, net",
+    "Acquisitions"
+   ]
   },
   "EQIX": {
    "tags": [
     "ledger:MappedCapitalSpending"
    ],
    "note": "Equinix (REIT): 'Purchases of other property, plant and equipment' + 'Real estate acquisitions'. Includes real estate acquisitions; excludes business acquisitions.",
-   "url": "https://www.sec.gov/Archives/edgar/data/1101239/000110123926000180/eqix-20260930.htm"
+   "url": "https://www.sec.gov/Archives/edgar/data/1101239/000110123926000180/eqix-20260930.htm",
+   "filingLines": [
+    "Purchases of other property, plant and equipment",
+    "Real estate acquisitions"
+   ]
   }
  },
  "laggingFilingsRecovered": [
@@ -6657,6 +6755,118 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1101239/000110123926000180/eqix-20260930.htm"
     }
    ]
+  },
+  "0001018724": {
+   "us-gaap:PaymentsForRepurchaseOfCommonStock": [
+    {
+     "start": "2025-01-01",
+     "end": "2025-12-31",
+     "val": 0,
+     "form": "10-K",
+     "filed": "2026-02-06",
+     "accn": "0001018724-26-000004",
+     "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+     "transcribedFrom": "Note 6, Stockholders\u2019 Equity: no repurchases of our common stock in 2023, 2024, or 2025"
+    },
+    {
+     "start": "2025-01-01",
+     "end": "2025-09-30",
+     "val": 0,
+     "form": "10-Q",
+     "filed": "2026-10-30",
+     "accn": "0001018724-26-000040",
+     "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+     "transcribedFrom": "Note 6, Stockholders\u2019 Equity: no repurchases of our common stock during the nine months ended September 30, 2025 or 2026"
+    },
+    {
+     "start": "2026-01-01",
+     "end": "2026-09-30",
+     "val": 0,
+     "form": "10-Q",
+     "filed": "2026-10-30",
+     "accn": "0001018724-26-000040",
+     "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+     "transcribedFrom": "Note 6, Stockholders\u2019 Equity: no repurchases of our common stock during the nine months ended September 30, 2025 or 2026"
+    },
+    {
+     "start": "2025-10-01",
+     "end": "2026-09-30",
+     "val": 0,
+     "form": "10-Q",
+     "filed": "2026-10-30",
+     "accn": "0001018724-26-000040",
+     "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+     "transcribedFrom": "Notes: no repurchases of common stock in 2025 or during the nine months ended September 30, 2026"
+    }
+   ]
+  },
+  "0001341439": {
+   "us-gaap:PaymentsForRepurchaseOfCommonStock": [
+    {
+     "start": "2026-06-01",
+     "end": "2026-11-30",
+     "val": 0,
+     "form": "10-Q",
+     "filed": "2026-12-15",
+     "accn": "0001193125-26-497485",
+     "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm",
+     "transcribedFrom": "Statement of stockholders\u2019 equity shows a dash for repurchases of common stock; the six-month cash-flow statement has no repurchase line"
+    }
+   ]
+  },
+  "0000732712": {
+   "us-gaap:PaymentsForRepurchaseOfCommonStock": [
+    {
+     "start": "2023-01-01",
+     "end": "2023-12-31",
+     "val": 0,
+     "form": "10-K",
+     "filed": "2026-02-17",
+     "accn": "0000732712-26-000007",
+     "url": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm",
+     "transcribedFrom": "Note 14: no common stock repurchases under the share buyback program in 2023, 2024 or 2025; financing section of the cash-flow statement shows no common stock purchases"
+    },
+    {
+     "start": "2024-01-01",
+     "end": "2024-12-31",
+     "val": 0,
+     "form": "10-K",
+     "filed": "2026-02-17",
+     "accn": "0000732712-26-000007",
+     "url": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm",
+     "transcribedFrom": "Note 14: no common stock repurchases under the share buyback program in 2023, 2024 or 2025; financing section of the cash-flow statement shows no common stock purchases"
+    },
+    {
+     "start": "2025-01-01",
+     "end": "2025-12-31",
+     "val": 0,
+     "form": "10-K",
+     "filed": "2026-02-17",
+     "accn": "0000732712-26-000007",
+     "url": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm",
+     "transcribedFrom": "Note 14: no common stock repurchases under the share buyback program in 2023, 2024 or 2025; financing section of the cash-flow statement shows no common stock purchases"
+    },
+    {
+     "start": "2025-01-01",
+     "end": "2025-09-30",
+     "val": 0,
+     "form": "10-Q",
+     "filed": "2026-10-29",
+     "accn": "0000732712-26-000052",
+     "url": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000052/vz-20260930.htm",
+     "transcribedFrom": "Cash flows from financing activities: Purchase of common stock for treasury (dash for 2025)"
+    },
+    {
+     "start": "2026-01-01",
+     "end": "2026-09-30",
+     "val": 4000000000,
+     "form": "10-Q",
+     "filed": "2026-10-29",
+     "accn": "0000732712-26-000052",
+     "url": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000052/vz-20260930.htm",
+     "transcribedFrom": "Cash flows from financing activities: Purchase of common stock for treasury"
+    }
+   ]
   }
  },
  "capitalSpendingReview": {
@@ -11863,5 +12073,10 @@
    "includesAcquisitions": false,
    "definition": "Fiscal years use the consolidated 'Capital expenditures' tag from the 10-K. The latest 10-Q tags the line only by operation, so the five segment 'Capital expenditures' lines are summed. Excludes acquisitions."
   }
+ },
+ "buybackRecoveryNotes": {
+  "AMZN": "Amazon reported no repurchases of its common stock in 2025 or in the first nine months of 2026.",
+  "ORCL": "Oracle paid $95M for repurchases of common stock in fiscal 2026, all in the first half of that year. Its latest 10-Q shows no repurchases for the six months to 2026-11-30. Shares withheld for tax on employee awards are not counted as buybacks.",
+  "VZ": "Verizon made no common stock repurchases in 2023\u20132025. Its 2026 nine-month cash-flow statement shows $4,000M for \"Purchase of common stock for treasury\"."
  }
 }

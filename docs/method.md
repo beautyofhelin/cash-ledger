@@ -1,0 +1,16 @@
+# How the Cash Ledger builds its numbers
+
+- **Companies:** NYSE and Nasdaq large accelerated filers, combining the 300 largest by annual revenue and the 250 largest by operating cash flow. Non-operating trusts and vehicles such as GBTC, BIPH and BBUC are left out.
+- **Periods:** The latest 12 months equals the last fiscal year plus current year-to-date minus prior year-to-date. When the latest filing itself covers 12 months, that figure is used directly. Each component links to its SEC filing. The default view includes periods ending on or after 2026-06-30 (2026-08-28 through 2026-12-03 in this snapshot). The 32 older or annual-only non-financial filers, mostly foreign companies filing 20-F reports, are in a separate view.
+- **Chart periods:** The points from 2017 to 2025 are fiscal years. The dashed segment leads to the latest 12 months, which overlaps fiscal 2025. Companies close their fiscal years on different dates.
+- **Banks and insurers:** SIC codes 6000–6499 have their own view because their operating cash includes deposits, loans and trading.
+- **Recovered figures:** `lib/filing-supplements.json` records 17 filings taken directly from SEC filing pages because the bulk data was behind, plus companies that use their own tags for capital spending.
+- **Missing values:** For every metric, *Not found in our data* means our extraction did not find a value for that period. The company may still disclose it. CSV files keep the numeric field blank and list that field in `missing_value_notes`. A reported zero stays 0. Aggregate ratios only use companies with both values.
+- **Buybacks:** Cash paid to repurchase common stock. Shares withheld to pay tax on employee awards are not counted. Amazon, Oracle and Verizon were checked against their latest filings: Amazon's and Oracle's latest 12-month buybacks are $0, and Verizon's are $4,000M. Their company pages explain the calculation.
+- **Capital spending:** Where a company splits capital spending across lines, the documented lines are added together (`capitalSpendingDefinitions`), and each affected company page says what is included. Valero includes turnaround and catalyst costs and its consolidated Diamond Green Diesel venture. NextEra includes independent power investments and nuclear fuel. CNH includes equipment built for operating leases.
+- **Real estate investment trusts:** For American Tower, Prologis, Simon Property Group, Equinix and Realty Income, capital spending includes buying, developing and improving property in every year. The headline total leaves these five out and the site also shows the total with them included.
+- **Sources and uses:** Each company's latest 12 months reconciles to the net change in cash in its SEC filing. An *Other* amount covers anything not listed separately.
+- **Two operating cash totals:** The Operating Cash Flow card shows the net total, $3.17T, after the 6 companies with negative operating cash. Sources & Uses shows only positive operating cash, $3.18T, and puts negative amounts under operating cash deficits.
+- **Known limits:** CNH's 2016–2019 figures include its former On-Highway business. American Tower's acquisitions include business combinations. Some older Prologis interim periods don't separate out property improvements. Infosys's latest period is missing several other metrics.
+
+Not investment advice.

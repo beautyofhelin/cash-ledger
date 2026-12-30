@@ -69,7 +69,7 @@ test("Big Five 2017 ratio is 31.5%, matching the README", () => {
   const pct = (100 * cap / ocf).toFixed(1);
   assert.equal(pct, "31.5");
   const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
-  assert.ok(readme.includes("**" + pct + "%** of operating cash"));
+  assert.ok(readme.includes(pct + "% of operating cash"));
   assert.ok(!readme.includes("31.6%"));
   assert.ok(readme.includes("127.0.0.1:4189"));
   assert.ok(!readme.includes("4173"));

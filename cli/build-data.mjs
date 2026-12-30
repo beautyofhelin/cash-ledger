@@ -397,6 +397,7 @@ async function main() {
     supplementsSummary: {
       laggingFilingsRecovered: supplements.laggingFilingsRecovered || [],
       customCapexMapping: supplements.customCapexMapping || {},
+      buybackRecoveryNotes: supplements.buybackRecoveryNotes || {},
     },
     summary: {
       totalCompanies: compact.length,
@@ -430,16 +431,23 @@ async function main() {
     "debt_repaid_usd", "stock_issued_usd", "cash_change_usd", "da_usd", "revenue_usd",
     "net_income_usd", "capex_pct_of_ocf", "sbc_pct_of_ocf", "sec_filing_url",
   ];
-  const ttmLines = [ttmHeaders.join(",")];
+  // Keep numeric fields blank when missing, and name those fields in a final notes column.
+  const csvWithNotes = (headers, values) => {
+    const notes = headers
+      .map((h, i) => h !== "sec_filing_url" && /_usd$|_adj$|_pct_/.test(h) && values[i] == null ? h + ": Not found in our data" : null)
+      .filter(Boolean);
+    return [...values, notes.join("; ")].map(csvCell).join(",");
+  };
+  const ttmLines = [[...ttmHeaders, "missing_value_notes"].join(",")];
   for (const c of compact) {
     const t = c.ttm;
-    ttmLines.push([
+    ttmLines.push(csvWithNotes(ttmHeaders, [
       c.ticker, c.cik, c.name, c.exchange, c.sector, c.sic, c.isFinancial, c.isForeign,
       t.isCurrent, c.currency, t.asOf, t.latestForm, t.latestFiled, t.ocfMethod, t.unaudited,
       t.ocf, t.capex, t.fcf, t.sbc, t.fcfExSbc, t.buybacks, t.dividends,
       t.acquisitions, t.debtIssued, t.debtRepaid, t.stockIssued, t.cashChange,
       t.da, t.revenue, t.netIncome, t.capexToOcfPct, t.sbcToOcfPct, t.latestUrl,
-    ].map(csvCell).join(","));
+    ]) );
   }
   fs.writeFileSync(path.join(OUT_DIR, "cash-ledger-ttm.csv"), ttmLines.join("\n") + "\n");
 
@@ -448,14 +456,14 @@ async function main() {
     "economic_year", "fy_end", "ocf_usd", "capex_usd", "fcf_usd", "sbc_usd",
     "fcf_ex_sbc_usd", "buybacks_usd", "dividends_usd", "revenue_usd", "diluted_shares_split_adj",
   ];
-  const annLines = [annHeaders.join(",")];
+  const annLines = [[...annHeaders, "missing_value_notes"].join(",")];
   for (const c of fullRecords) {
     for (const a of c.annual.filter(x => x.year >= 2017 && x.year <= 2025)) {
-      annLines.push([
+      annLines.push(csvWithNotes(annHeaders, [
         c.ticker, c.cik, c.name, c.sector, c.isFinancial, c.isForeign, c.currency,
         a.year, a.fyEnd, a.ocf, a.capex, a.fcf, a.sbc, a.fcfExSbc, a.buybacks,
         a.dividends, a.revenue, a.dilutedSharesAdj,
-      ].map(csvCell).join(","));
+      ]) );
     }
   }
   fs.writeFileSync(path.join(OUT_DIR, "cash-ledger-annual.csv"), annLines.join("\n") + "\n");
