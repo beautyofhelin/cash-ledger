@@ -791,6 +791,7 @@ function renderMethod() {
         <li><strong>Maximum Age Cutoff (${idx.maxLatestAgeCutoff}):</strong> The default Latest 12M total includes only filings with period end on or after <strong>${idx.maxLatestAgeCutoff}</strong>. Older annual-only filers (primarily foreign 20-F issuers) are shown in their own separate cohort.</li>
         <li><strong>Sources &amp; Uses Reconciliation:</strong> Every company's Sources &amp; Uses balance reconciles to its SEC-reported net change in cash, with an explicit <em>Other</em> residual.</li>
         <li><strong>Banks &amp; Insurers (SIC 6000–6499):</strong> Separated from non-financials because operating cash flow includes customer deposits, loans, and trading inventories.</li>
+        <li><strong>Code and detailed notes:</strong> The <a href="https://github.com/beautyofhelin/cash-ledger/blob/main/docs/method.md" target="_blank" rel="noopener">full method</a> and the <a href="https://github.com/beautyofhelin/cash-ledger" target="_blank" rel="noopener">source code</a> are on GitHub. Share this explorer with its <a href="https://beautyofhelin.github.io/cash-ledger/">live link</a>.</li>
       </ul>
     </div>
 

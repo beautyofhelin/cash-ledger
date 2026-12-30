@@ -1,5 +1,7 @@
 # The Cash Ledger
 
+**[Open it live](https://beautyofhelin.github.io/cash-ledger/)** · [Source code](https://github.com/beautyofhelin/cash-ledger)
+
 ![The Cash Ledger: five tech giants, operating cash versus capital spending, 2017 to the latest 12 months](docs/screenshot-hero.png)
 
 Ever wonder where all that cash from big companies actually goes? The Cash Ledger digs through SEC filings for 366 large companies listed in the US and shows what they bring in from operations, what they spend on buildings and equipment, and how they pay for it.
@@ -46,4 +48,4 @@ When we add companies together, each ratio only includes companies where we have
 
 ## License
 
-MIT
+[MIT](LICENSE)

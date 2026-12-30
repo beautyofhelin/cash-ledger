@@ -725,3 +725,5 @@ tbody tr:hover { background: #faf6ee; }
   #panel-method .method-table td { display: block; padding: 2px 5px; border: 0; font-size: 13px; }
   #panel-method .method-table td:nth-child(3) { grid-column: 2; padding-top: 5px; }
 }
+.footer-links { display: flex; gap: 16px; flex-wrap: wrap; font-weight: 600; }
+.footer-links a { text-decoration: underline; text-underline-offset: 2px; }
