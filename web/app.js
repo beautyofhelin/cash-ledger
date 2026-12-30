@@ -9,7 +9,7 @@ const SU_LABELS = {
   stockIssued: "Stock Issued",
   cashDrawdown: "Cash Balances Drawn Down",
   capex: "Capital Spending",
-  acquisitions: "Acquisitions",
+  acquisitions: "Acquisitions & Related Investments",
   buybacks: "Share Buybacks",
   dividends: "Dividends Paid",
   debtRepaid: "Debt Repaid",
@@ -449,7 +449,7 @@ function renderSourcesUses(rows) {
     ["Share Buybacks", aggUse.buybacks, "var(--buyback)"],
     ["Debt Repaid", aggUse.debtRepaid, "#334155"],
     ["Dividends Paid", aggUse.dividends, "#0d9488"],
-    ["Acquisitions", aggUse.acquisitions, "#9333ea"],
+    ["Acquisitions & Related Investments", aggUse.acquisitions, "#9333ea"],
     ["Cash Added to Balance Sheets", aggUse.cashAdded, "#15803d"],
     ["Operating Cash Deficits", aggUse.ocfDeficit, "var(--deficit)"],
     ["Other Uses (reconciling residual)", aggUse.other, "#6b7280"],
@@ -948,7 +948,7 @@ function renderFullDossier(rec) {
         ${renderSuMini(su.uses, su.total)}
       </div>
     </div>
-    <p style="font-size:12px;color:var(--ink-muted);margin:8px 0 0">Reconciled to SEC-reported net change in cash: <strong>${fmtUsd(su.reportedCashChange, 2) || "$0"}</strong>.</p>
+    <p style="font-size:12px;color:var(--ink-muted);margin:8px 0 0">Reconciled to SEC-reported net change in cash: <strong>${fmtUsd(su.reportedCashChange, 2) || "$0"}</strong>. Debt lines may cover long-term debt only; short-term borrowing then falls under Other.${su.uses.acquisitions > 0 ? " Some companies combine acquisitions with other investments in one filing line." : ""}${rec.ticker === "AMZN" ? " Amazon's line is called \u201cAcquisitions, net of cash acquired, non-marketable investments, and other, net\u201d, so it is not all company purchases." : ""}</p>
   ` : "";
 
   const annRows = rec.annual.filter(a => a.year >= 2017).slice().reverse();
