@@ -3,254 +3,150 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>The Cash Ledger — Follow Every $1 Big US Companies Earn</title>
-  <meta name="description" content="Follow every dollar of operating cash flow across 369 large US-listed companies: capital spending, employee stock pay, share buybacks, and dividends straight from SEC EDGAR filings." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23090d16'/%3E%3Crect x='5' y='8' width='6' height='16' rx='2' fill='%2338bdf8'/%3E%3Crect x='13' y='6' width='6' height='20' rx='2' fill='%23f1f5f9'/%3E%3Crect x='21' y='10' width='6' height='14' rx='2' fill='%23ef4444'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./styles.css" />
+  <title>The Cash Ledger — SEC Filing Cash-Flow Explorer</title>
+  <meta name="description" content="How large US-listed companies earn cash, fund capital spending, and reconcile sources and uses directly from SEC EDGAR XBRL filings." />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="topbar">
-    <div class="topbar-inner">
-      <div class="topbar-left">
-        <span class="pill-source">SEC EDGAR PRIMARY FILINGS</span>
-        <span class="topbar-meta" id="meta-asof">Loading SEC snapshot…</span>
-      </div>
-      <div class="topbar-right">
-        <div class="mode-toggle" role="group" aria-label="Label style">
-          <button type="button" class="mode-btn active" data-lang="plain">Plain English</button>
-          <button type="button" class="mode-btn" data-lang="accounting">Accounting Terms</button>
-        </div>
-        <span class="disclaimer-inline">Factual filing data only · Not investment advice</span>
-      </div>
-    </div>
-  </div>
-
-  <header class="hero">
-    <div class="hero-main">
-      <div class="hero-copy">
-        <h1>The Cash Ledger</h1>
-        <p class="hero-lead" id="hero-lead">
-          Follow every <strong>$1 of cash</strong> America's largest public companies earn — how much goes into buildings &amp; AI data centers, how much goes to employee stock, and how much is left over. Every figure links directly to its official <code>sec.gov</code> filing.
-        </p>
-      </div>
-      <div class="hero-search-wrap">
-        <label class="sr-only" for="company-search">Search 369 companies</label>
-        <input id="company-search" type="search" placeholder="Search 369 tickers or names…" autocomplete="off" />
-        <div id="search-results" class="search-dropdown" hidden></div>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a href="#top" class="brand" id="brand-link">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">The Cash Ledger</span>
+      </a>
+      <nav class="mast-nav" aria-label="Primary">
+        <a href="#story">The Big Five Shift</a>
+        <a href="#explore" data-jump-tab="sources-uses">Sources &amp; Uses</a>
+        <a href="#explore" data-jump-tab="map">Cash Map</a>
+        <a href="#explore" data-jump-tab="ledger">Ledger</a>
+        <a href="#explore" data-jump-tab="method">Method</a>
+      </nav>
+      <div class="mast-meta">
+        <span class="pill-note">SEC EDGAR XBRL</span>
+        <span class="disclaimer-inline">Not investment advice</span>
       </div>
     </div>
-
-    <div class="scope-banner" id="scope-banner">
-      <div class="scope-banner-left" id="scope-banner-text"></div>
-      <div class="scope-banner-right">
-        <a class="export-chip" href="./data/cash-ledger-ttm.csv" download>CSV (Latest 12M)</a>
-        <a class="export-chip" href="./data/cash-ledger-annual.csv" download>CSV (2017–2025)</a>
-        <a class="export-chip" href="./data/index.json" download>JSON</a>
-      </div>
-    </div>
-
-    <section class="kpi-grid" id="kpi-grid" aria-label="Headline cash flow totals"></section>
   </header>
 
-  <nav class="main-tabs" role="tablist" aria-label="Views">
-    <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="river">1. Follow Every Dollar</button>
-    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="map">2. Cash Territory Map</button>
-    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="table">3. Company Ledger</button>
-    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="buybacks">4. Buybacks &amp; Share Count</button>
-    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="method">5. Method, Revisions &amp; Data</button>
-  </nav>
-
-  <main class="container">
-    <!-- TAB 1: FOLLOW EVERY DOLLAR (RIVER ON DESKTOP/TABLET, PURPOSE-BUILT FLOW CARDS ON PHONE) -->
-    <section id="panel-river" class="panel active">
-      <div class="controls-bar">
-        <div class="scope-pills" id="river-scopes" role="group" aria-label="Company group">
-          <button type="button" class="scope-pill active" data-scope="nonfin">All Non-Financials</button>
-          <button type="button" class="scope-pill" data-scope="hyperscalers">5 AI Hyperscalers</button>
-          <button type="button" class="scope-pill" data-scope="Tech & Software">Tech &amp; Software</button>
-          <button type="button" class="scope-pill" data-scope="Semiconductors">Semiconductors</button>
-          <button type="button" class="scope-pill" data-scope="Energy & Utilities">Energy &amp; Utilities</button>
-          <button type="button" class="scope-pill" data-scope="Consumer & Retail">Consumer &amp; Retail</button>
-          <button type="button" class="scope-pill" data-scope="financials">Banks &amp; Insurers</button>
+  <main id="top">
+    <!-- FIRST SCREEN: EDITORIAL STORY (Desktop & Phone designed separately) -->
+    <section id="story" class="hero-story" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-header">
+          <div class="kicker">SPECIAL REPORT · BIG FIVE CLOUD &amp; TECH · 2017 TO LATEST 12 MONTHS</div>
+          <h1 id="hero-title" class="hero-title">Loading SEC filing data…</h1>
+          <p id="hero-subtitle" class="hero-subtitle"></p>
         </div>
-        <div class="time-controls">
-          <button type="button" id="btn-play" class="play-btn" aria-label="Play 2017 to latest animation">&#9654; Play 2017 &rarr; Latest</button>
-          <div class="slider-wrap">
-            <input type="range" id="year-slider" min="0" max="9" value="9" step="1" aria-label="Select year" />
-            <span class="year-badge" id="year-label">Latest 12M</span>
+
+        <div class="hero-stage">
+          <div class="hero-chart-toolbar">
+            <div class="segmented" role="tablist" aria-label="Hero chart view">
+              <button type="button" class="seg-btn active" data-hero-mode="combined" role="tab" aria-selected="true">Combined 2017–Latest</button>
+              <button type="button" class="seg-btn" data-hero-mode="companies" role="tab" aria-selected="false">Each of the Five</button>
+            </div>
+            <div class="hero-legend" aria-hidden="true">
+              <span><i class="swatch swatch-ocf"></i>Operating Cash Flow</span>
+              <span><i class="swatch swatch-capex"></i>Capital Spending</span>
+              <span><i class="swatch swatch-deficit"></i>Spending &gt; Cash Earned</span>
+            </div>
           </div>
+
+          <!-- Desktop editorial SVG chart -->
+          <div id="hero-chart-desktop" class="hero-chart-desktop"></div>
+          <!-- Dedicated Phone story visual -->
+          <div id="hero-chart-phone" class="hero-chart-phone"></div>
+        </div>
+
+        <div class="hero-footer">
+          <div id="hero-caveats" class="hero-caveats"></div>
+          <a href="#explore" class="scroll-cue" id="scroll-to-tools">Explore all 366 large US-listed companies ↓</a>
         </div>
       </div>
+    </section>
 
-      <div id="financial-note-banner" class="notice-banner" hidden>
-        <strong>Note on Banks, Brokers &amp; Insurers (SIC 6000–6499):</strong> Operating cash flow for financial institutions includes large swings in customer deposits, loans held for sale, and trading securities. They are kept separate from non-financial corporate totals by default.
-      </div>
-
-      <!-- Desktop / Tablet Interactive Alluvial River -->
-      <div class="stage-card desktop-only-visual" id="river-stage-wrap">
-        <div class="stage-head">
+    <!-- TOOLS BELOW THE FOLD -->
+    <section id="explore" class="workspace" aria-label="Interactive cash ledger tools">
+      <div class="workspace-inner">
+        <div class="workspace-head">
           <div>
-            <h2 id="river-title">Where Every Dollar Went</h2>
-            <p class="stage-sub" id="river-sub"></p>
+            <h2 class="section-title">Explore Large US-Listed Companies</h2>
+            <p id="scope-caption" class="section-sub"></p>
           </div>
-          <div class="river-head-right"><div id="river-sparkline" class="river-sparkline"></div><div class="stage-hint" id="river-hint">Click any bar on the left to drill in</div></div>
-        </div>
-        <div id="river-svg-host" class="river-svg-host"></div>
-        <div class="river-footer" id="river-footer"></div>
-      </div>
-
-      <!-- Purpose-Built Phone Visual (<= 720px) -->
-      <div class="mobile-only-visual" id="mobile-river-host"></div>
-
-      <!-- Spotlight Company Dollar-Split Cards below River (all screen sizes) -->
-      <div class="spotlight-section">
-        <div class="spotlight-head">
-          <h3 id="spotlight-title">Top Cash Earners in This Group</h3>
-          <span class="spotlight-sub" id="spotlight-sub">Click any company to inspect its SEC filings and exact dollar flow</span>
-        </div>
-        <div class="dollar-cards-grid" id="spotlight-cards"></div>
-      </div>
-    </section>
-
-    <!-- TAB 2: CASH TERRITORY MAP (SQUARIFIED TREEMAP) -->
-    <section id="panel-map" class="panel" hidden>
-      <div class="controls-bar">
-        <div class="map-legend">
-          <span><i class="swatch" style="background:#059669"></i>&lt;25% reinvested</span>
-          <span><i class="swatch" style="background:#0d9488"></i>25–50%</span>
-          <span><i class="swatch" style="background:#d97706"></i>50–75%</span>
-          <span><i class="swatch" style="background:#ea580c"></i>75–100%</span>
-          <span><i class="swatch" style="background:#dc2626"></i>&gt;100% (exceeds cash earned)</span>
-          <span><i class="swatch" style="background:#334155"></i>Capex not reported</span>
-        </div>
-        <div class="time-controls">
-          <label class="inline-check">
-            <input type="checkbox" id="map-include-fin" /> Include Banks &amp; Insurers
-          </label>
-          <select id="map-year-select" aria-label="Map year"></select>
-        </div>
-      </div>
-      <div class="stage-card desktop-only-visual">
-        <div class="stage-head">
-          <div>
-            <h2>Cash Territory Map</h2>
-            <p class="stage-sub" id="map-sub">Tile size = Cash Earned · Color = % Reinvested in Equipment &amp; Data Centers. Click any tile to open its filing dossier.</p>
+          <div class="workspace-controls">
+            <label class="ctrl">
+              <span>Cohort</span>
+              <select id="scope-select" aria-label="Company cohort">
+                <option value="nonfin-current">Current Non-Financials (≥ 2026-06-30)</option>
+                <option value="nonfin-domestic">US Domestic Non-Financials (10-K/10-Q)</option>
+                <option value="nonfin-older">Older &amp; Annual-Only Filers (&lt; 2026-06-30)</option>
+                <option value="financial-current">Banks &amp; Insurers (SIC 6000–6499)</option>
+              </select>
+            </label>
+            <label class="ctrl">
+              <span>Period</span>
+              <select id="year-select" aria-label="Reporting period">
+                <option value="ttm">Latest 12M</option>
+                <option value="2025">FY 2025</option>
+                <option value="2024">FY 2024</option>
+                <option value="2023">FY 2023</option>
+                <option value="2022">FY 2022</option>
+                <option value="2021">FY 2021</option>
+                <option value="2020">FY 2020</option>
+                <option value="2019">FY 2019</option>
+                <option value="2018">FY 2018</option>
+                <option value="2017">FY 2017</option>
+              </select>
+            </label>
+            <button type="button" id="play-years-btn" class="btn-outline" title="Animate 2017 to Latest 12M">▶ Play</button>
           </div>
         </div>
-        <div id="map-svg-host" class="map-svg-host"></div>
-      </div>
-      <div class="mobile-only-visual" id="mobile-map-host"></div>
-    </section>
 
-    <!-- TAB 3: COMPANY LEDGER TABLE -->
-    <section id="panel-table" class="panel" hidden>
-      <div class="controls-bar table-controls">
-        <div class="scope-pills" id="table-presets">
-          <button type="button" class="scope-pill active" data-preset="nonfin">Non-Financials (306)</button>
-          <button type="button" class="scope-pill" data-preset="over100">Reinvesting &gt;100% of Cash</button>
-          <button type="button" class="scope-pill" data-preset="flipneg">Leftover Cash Flips Negative After Stock Pay</button>
-          <button type="button" class="scope-pill" data-preset="financials">Banks &amp; Insurers (63)</button>
-          <button type="button" class="scope-pill" data-preset="foreign">Foreign 20-F Filers</button>
-          <button type="button" class="scope-pill" data-preset="lagging">Filing Lag Flagged</button>
-          <button type="button" class="scope-pill" data-preset="all">All (369)</button>
-        </div>
-        <div class="table-right-controls">
-          <select id="table-sector-filter" aria-label="Filter by sector">
-            <option value="">All Sectors</option>
-          </select>
-          <input type="search" id="table-filter-input" placeholder="Filter ticker or name…" />
-        </div>
-      </div>
-      <div class="table-meta-bar" id="table-meta-bar"></div>
-      <div class="table-scroll">
-        <table class="ledger-table" id="ledger-table">
-          <thead>
-            <tr>
-              <th data-sort="ticker">Company</th>
-              <th data-sort="sector">Sector</th>
-              <th data-sort="asOf">Period End</th>
-              <th data-sort="ocf" class="num" data-term="ocf">Cash Earned</th>
-              <th data-sort="capex" class="num" data-term="capex">Reinvested</th>
-              <th data-sort="capexToOcfPct" class="num" data-term="capexPct">% of Cash</th>
-              <th data-sort="fcf" class="num" data-term="fcf">Cash Left Over</th>
-              <th data-sort="sbc" class="num" data-term="sbc">Stock Pay</th>
-              <th data-sort="fcfExSbc" class="num" data-term="fcfExSbc">Left After Stock Pay</th>
-              <th data-sort="buybacks" class="num" data-term="buybacks">Buybacks</th>
-              <th>Filing</th>
-            </tr>
-          </thead>
-          <tbody id="ledger-tbody"></tbody>
-        </table>
-      </div>
-      <div class="mobile-only-visual" id="mobile-table-cards"></div>
-    </section>
+        <!-- Matched-Set KPI Strip -->
+        <div id="kpi-strip" class="kpi-strip"></div>
 
-    <!-- TAB 4: BUYBACKS & SHARE COUNT -->
-    <section id="panel-buybacks" class="panel" hidden>
-      <div class="stage-card">
-        <div class="stage-head">
-          <div>
-            <h2>Buybacks vs. Share Count (2020 &rarr; Latest)</h2>
-            <p class="stage-sub">Compares cumulative cash spent buying back shares against employee stock pay and actual split-adjusted diluted share count change. Doubtful XBRL share-unit scale changes are shown as missing (—).</p>
-          </div>
-          <div class="scope-pills" id="buyback-filters">
-            <button type="button" class="scope-pill active" data-bf="top">Top Buyback Spenders</button>
-            <button type="button" class="scope-pill" data-bf="grew">Bought Back Stock Yet Shares Grew</button>
-            <button type="button" class="scope-pill" data-bf="shrank">Biggest Share Reductions</button>
-          </div>
+        <!-- Workspace Tabs -->
+        <div class="tabs-bar" role="tablist" aria-label="Analysis views">
+          <button type="button" class="tab-btn active" data-tab="sources-uses" role="tab" aria-selected="true">Sources &amp; Uses</button>
+          <button type="button" class="tab-btn" data-tab="map" role="tab" aria-selected="false">Cash Map</button>
+          <button type="button" class="tab-btn" data-tab="ledger" role="tab" aria-selected="false">Company Ledger</button>
+          <button type="button" class="tab-btn" data-tab="buybacks" role="tab" aria-selected="false">Buybacks &amp; Shares</button>
+          <button type="button" class="tab-btn" data-tab="method" role="tab" aria-selected="false">Method &amp; Exports</button>
         </div>
-        <div id="buybacks-host" class="buybacks-grid"></div>
-      </div>
-    </section>
 
-    <!-- TAB 5: METHOD, REVISIONS & DATA -->
-    <section id="panel-method" class="panel" hidden>
-      <div class="method-grid" id="method-host"></div>
+        <!-- Tab Panels -->
+        <div id="panel-sources-uses" class="tab-panel active"></div>
+        <div id="panel-map" class="tab-panel"></div>
+        <div id="panel-ledger" class="tab-panel"></div>
+        <div id="panel-buybacks" class="tab-panel"></div>
+        <div id="panel-method" class="tab-panel"></div>
+      </div>
     </section>
   </main>
 
-  <!-- COMPANY DOSSIER MODAL (#company/TICKER) -->
-  <div id="dossier-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="dossier-title">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <div>
-          <div class="modal-kicker" id="dossier-kicker"></div>
-          <h2 id="dossier-title">Loading…</h2>
-        </div>
-        <div class="modal-actions">
-          <button type="button" id="btn-open-share" class="btn-secondary">Share Card</button>
-          <button type="button" id="btn-close-dossier" class="btn-close" aria-label="Close">&times;</button>
-        </div>
-      </div>
-      <div id="dossier-body" class="modal-body"></div>
-    </div>
-  </div>
-
-  <!-- SHAREABLE SINGLE-COMPANY CARD MODAL (#share/TICKER) -->
-  <div id="share-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="share-card-title">
-    <div class="share-sheet">
-      <div class="share-toolbar">
-        <span class="share-toolbar-label">Shareable Company Snapshot</span>
-        <div class="modal-actions">
-          <button type="button" id="btn-copy-share" class="btn-primary">Copy Link</button>
-          <button type="button" id="btn-open-full-dossier" class="btn-secondary">Full Dossier</button>
-          <button type="button" id="btn-close-share" class="btn-close" aria-label="Close">&times;</button>
-        </div>
-      </div>
-      <div id="share-card-host" class="share-card"></div>
-    </div>
-  </div>
-
-  <!-- FLOATING TOOLTIP -->
-  <div id="tooltip" class="tooltip" hidden></div>
-
   <footer class="site-footer">
     <div class="footer-inner">
-      <p><strong>The Cash Ledger</strong> · Built from U.S. SEC EDGAR public XBRL filings (10-K, 10-Q, 20-F). Annual 10-K/20-F figures are audited; quarterly 10-Q and trailing-12-month interim figures are unaudited.</p>
-      <p>Factual research and data-engineering tool only. <strong>Not investment advice.</strong> Verify all figures against the linked official <code>sec.gov</code> filings. MIT License.</p>
+      <div><strong>The Cash Ledger</strong> · Built from SEC EDGAR XBRL filings · Plain-English educational data tool · <strong>Not investment advice.</strong></div>
+      <div id="footer-meta" class="footer-meta"></div>
     </div>
   </footer>
 
-  <script type="module" src="./app.js"></script>
+  <!-- COMPANY DOSSIER / SHARE CARD MODAL -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <div>
+          <h2 id="modal-title" class="modal-title"></h2>
+          <div id="modal-sub" class="modal-sub"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="modal-share-toggle" class="btn-outline">Share Card</button>
+          <button type="button" id="modal-close" class="btn-close" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
 </body>
 </html>

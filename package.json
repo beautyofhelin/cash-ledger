@@ -1,10 +1,11 @@
 {
   "name": "cash-ledger",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "type": "module",
-  "description": "US public company cash-flow, capital spending, employee stock pay, and buyback explorer built directly from SEC EDGAR XBRL filings.",
+  "description": "Large US-listed public company cash-flow, capital spending, stock pay, buyback, and sources-and-uses explorer built directly from SEC EDGAR XBRL filings.",
   "license": "MIT",
   "scripts": {
+    "refresh": "node cli/refresh.mjs",
     "build": "node cli/build-data.mjs",
     "test": "node --test tests/*.test.mjs",
     "serve": "node cli/serve.mjs"

@@ -1,0 +1,3819 @@
+{
+  "generatedAt": "2026-12-30T14:32:19.583Z",
+  "customCapexMapping": {
+    "COP": {
+      "tags": [
+        "cop:PaymentToAcquireProductiveAssetsAndInvestments"
+      ],
+      "note": "ConocoPhillips cash-flow line 'Capital expenditures and investments'"
+    },
+    "PSX": {
+      "tags": [
+        "psx:CapitalExpendituresAndInvestments"
+      ],
+      "note": "Phillips 66 cash-flow line 'Capital expenditures and investments'"
+    },
+    "URI": {
+      "tags": [
+        "uri:PaymentsToAcquirePropertySubjectToOrAvailableForOperatingLease"
+      ],
+      "note": "United Rentals purchases of rental equipment (primary capex line)"
+    },
+    "CNH": {
+      "tags": [
+        "cnhi:ExpendituresForPropertyPlantAndEquipmentAndIntangibleAssets"
+      ],
+      "note": "CNH Industrial cash-flow line 'Expenditures for property, plant and equipment and intangible assets'"
+    },
+    "ABG": {
+      "tags": [
+        "abg:PaymentstoAcquirePropertyPlantandEquipmentExcludingRealEstate"
+      ],
+      "note": "Asbury Automotive capital expenditures excluding real estate"
+    },
+    "D": {
+      "tags": [
+        "d:PaymentsToAcquirePropertyPlantAndEquipmentIncludingNuclearFuel"
+      ],
+      "note": "Dominion Energy plant construction and other property additions including nuclear fuel"
+    },
+    "TTE": {
+      "tags": [
+        "tot:PurchaseOfPropertyPlantAndEquipmentAndIntangibleAssets"
+      ],
+      "note": "TotalEnergies 20-F cash-flow line 'Intangible assets and property, plant and equipment additions'"
+    },
+    "PDD": {
+      "tags": [
+        "pdd:PaymentsToAcquirePropertyEquipmentAndSoftwareAndIntangibleAssets"
+      ],
+      "note": "PDD Holdings 20-F USD cash-flow line for PP&E and software"
+    },
+    "BABA": {
+      "tags": [
+        "baba:PaymentsToAcquireLandUseRightsPropertyAndEquipment"
+      ],
+      "note": "Alibaba 20-F USD convenience-translation cash-flow line for property & equipment"
+    },
+    "INFY": {
+      "tags": [
+        "infy:PurchaseOfPropertyPlantAndEquipmentAndIntangiblesClassifiedAsInvestingActivities"
+      ],
+      "note": "Infosys 20-F USD cash-flow line for PP&E and intangibles"
+    },
+    "DEO": {
+      "tags": [
+        "deo:PurchaseOfPropertyPlantAndEquipmentAndComputerSoftware"
+      ],
+      "note": "Diageo 20-F USD cash-flow line for PP&E and computer software"
+    }
+  },
+  "laggingFilingsRecovered": [
+    {
+      "ticker": "NEE",
+      "cik": "0000753308",
+      "form": "10-Q",
+      "reportDate": "2026-09-30",
+      "filed": "2026-10-21",
+      "accn": "0000753308-26-000081",
+      "url": "https://www.sec.gov/Archives/edgar/data/753308/000075330826000081/nee-20260930.htm",
+      "factsAdded": 24
+    },
+    {
+      "ticker": "DUK",
+      "cik": "0001326160",
+      "form": "10-Q",
+      "reportDate": "2026-09-30",
+      "filed": "2026-11-05",
+      "accn": "0001326160-26-000051",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326160/000132616026000051/duk-20260930.htm",
+      "factsAdded": 17
+    },
+    {
+      "ticker": "SO",
+      "cik": "0000092122",
+      "form": "10-Q",
+      "reportDate": "2026-09-30",
+      "filed": "2026-11-05",
+      "accn": "0000092122-26-000069",
+      "url": "https://www.sec.gov/Archives/edgar/data/92122/000009212226000069/so-20260930.htm",
+      "factsAdded": 30
+    },
+    {
+      "ticker": "FDX",
+      "cik": "0001048911",
+      "form": "10-Q",
+      "reportDate": "2026-09-30",
+      "filed": "2026-10-28",
+      "accn": "0001048911-26-000131",
+      "url": "https://www.sec.gov/Archives/edgar/data/1048911/000104891126000131/fdx-20260930.htm",
+      "factsAdded": 37
+    },
+    {
+      "ticker": "PCG",
+      "cik": "0001004980",
+      "form": "10-Q",
+      "reportDate": "2026-09-30",
+      "filed": "2026-10-22",
+      "accn": "0001004980-26-000055",
+      "url": "https://www.sec.gov/Archives/edgar/data/1004980/000100498026000055/pcg-20260930.htm",
+      "factsAdded": 12
+    },
+    {
+      "ticker": "AEP",
+      "cik": "0000004904",
+      "form": "10-Q",
+      "reportDate": "2026-09-30",
+      "filed": "2026-10-28",
+      "accn": "0000004904-26-000072",
+      "url": "https://www.sec.gov/Archives/edgar/data/4904/000000490426000072/aep-20260930.htm",
+      "factsAdded": 33
+    },
+    {
+      "ticker": "EXC",
+      "cik": "0001109357",
+      "form": "10-Q",
+      "reportDate": "2026-09-30",
+      "filed": "2026-10-30",
+      "accn": "0001109357-26-000095",
+      "url": "https://www.sec.gov/Archives/edgar/data/1109357/000110935726000095/exc-20260930.htm",
+      "factsAdded": 18
+    },
+    {
+      "ticker": "WMB",
+      "cik": "0000107263",
+      "form": "10-Q",
+      "reportDate": "2026-09-30",
+      "filed": "2026-11-02",
+      "accn": "0000107263-26-000036",
+      "url": "https://www.sec.gov/Archives/edgar/data/107263/000010726326000036/wmb-20260930.htm",
+      "factsAdded": 44
+    },
+    {
+      "ticker": "ETR",
+      "cik": "0000065984",
+      "form": "10-Q",
+      "reportDate": "2026-09-30",
+      "filed": "2026-11-02",
+      "accn": "0000065984-26-000325",
+      "url": "https://www.sec.gov/Archives/edgar/data/65984/000006598426000325/etr-20260930.htm",
+      "factsAdded": 38
+    },
+    {
+      "ticker": "PLD",
+      "cik": "0001045609",
+      "form": "10-Q",
+      "reportDate": "2026-09-30",
+      "filed": "2026-10-28",
+      "accn": "0001193125-26-436160",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045609/000119312526436160/pld-20260930.htm",
+      "factsAdded": 23
+    },
+    {
+      "ticker": "D",
+      "cik": "0000715957",
+      "form": "10-Q",
+      "reportDate": "2026-09-30",
+      "filed": "2026-10-30",
+      "accn": "0001193125-26-440697",
+      "url": "https://www.sec.gov/Archives/edgar/data/715957/000119312526440697/d-20260930.htm",
+      "factsAdded": 36
+    },
+    {
+      "ticker": "SRE",
+      "cik": "0001032208",
+      "form": "10-Q",
+      "reportDate": "2026-09-30",
+      "filed": "2026-11-05",
+      "accn": "0001032208-26-000054",
+      "url": "https://www.sec.gov/Archives/edgar/data/1032208/000103220826000054/sre-20260930.htm",
+      "factsAdded": 36
+    },
+    {
+      "ticker": "ES",
+      "cik": "0000072741",
+      "form": "10-Q",
+      "reportDate": "2026-09-30",
+      "filed": "2026-11-06",
+      "accn": "0001628280-26-071541",
+      "url": "https://www.sec.gov/Archives/edgar/data/72741/000162828026071541/es-20260930.htm",
+      "factsAdded": 26
+    },
+    {
+      "ticker": "CEG",
+      "cik": "0001868275",
+      "form": "10-Q",
+      "reportDate": "2026-09-30",
+      "filed": "2026-11-09",
+      "accn": "0001868275-26-000119",
+      "url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000119/ceg-20260930.htm",
+      "factsAdded": 34
+    },
+    {
+      "ticker": "ROST",
+      "cik": "0000745732",
+      "form": "10-Q",
+      "reportDate": "2026-10-31",
+      "filed": "2026-12-07",
+      "accn": "0000745732-26-000050",
+      "url": "https://www.sec.gov/Archives/edgar/data/745732/000074573226000050/rost-20261031.htm",
+      "factsAdded": 44
+    },
+    {
+      "ticker": "FE",
+      "cik": "0001031296",
+      "form": "10-Q",
+      "reportDate": "2026-09-30",
+      "filed": "2026-10-28",
+      "accn": "0001031296-26-000144",
+      "url": "https://www.sec.gov/Archives/edgar/data/1031296/000103129626000144/fe-20260930.htm",
+      "factsAdded": 36
+    },
+    {
+      "ticker": "C",
+      "cik": "0000831001",
+      "form": "10-Q",
+      "reportDate": "2026-09-30",
+      "filed": "2026-11-05",
+      "accn": "0000831001-26-000056",
+      "url": "https://www.sec.gov/Archives/edgar/data/831001/000083100126000056/c-20260930.htm",
+      "factsAdded": 34
+    }
+  ],
+  "injectedFactsByCik": {
+    "0000753308": {
+      "us-gaap:NetIncomeLoss": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 4775000000,
+          "form": "10-Q",
+          "filed": "2026-10-21",
+          "accn": "0000753308-26-000081"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 2438000000,
+          "form": "10-Q",
+          "filed": "2026-10-21",
+          "accn": "0000753308-26-000081"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 10102000000,
+          "form": "10-Q",
+          "filed": "2026-10-21",
+          "accn": "0000753308-26-000081"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 5300000000,
+          "form": "10-Q",
+          "filed": "2026-10-21",
+          "accn": "0000753308-26-000081"
+        }
+      ],
+      "us-gaap:NetCashProvidedByUsedInOperatingActivities": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 12322000000,
+          "form": "10-Q",
+          "filed": "2026-10-21",
+          "accn": "0000753308-26-000081"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 9986000000,
+          "form": "10-Q",
+          "filed": "2026-10-21",
+          "accn": "0000753308-26-000081"
+        }
+      ],
+      "us-gaap:ProceedsFromIssuanceOfLongTermDebt": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 18232000000,
+          "form": "10-Q",
+          "filed": "2026-10-21",
+          "accn": "0000753308-26-000081"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 15246000000,
+          "form": "10-Q",
+          "filed": "2026-10-21",
+          "accn": "0000753308-26-000081"
+        }
+      ],
+      "us-gaap:RepaymentsOfLongTermDebt": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 4912000000,
+          "form": "10-Q",
+          "filed": "2026-10-21",
+          "accn": "0000753308-26-000081"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 7546000000,
+          "form": "10-Q",
+          "filed": "2026-10-21",
+          "accn": "0000753308-26-000081"
+        }
+      ],
+      "us-gaap:ProceedsFromIssuanceOfCommonStock": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 969000000,
+          "form": "10-Q",
+          "filed": "2026-10-21",
+          "accn": "0000753308-26-000081"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 2028000000,
+          "form": "10-Q",
+          "filed": "2026-10-21",
+          "accn": "0000753308-26-000081"
+        }
+      ],
+      "us-gaap:PaymentsOfDividends": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 3907000000,
+          "form": "10-Q",
+          "filed": "2026-10-21",
+          "accn": "0000753308-26-000081"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 3499000000,
+          "form": "10-Q",
+          "filed": "2026-10-21",
+          "accn": "0000753308-26-000081"
+        }
+      ],
+      "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 2856000000,
+          "form": "10-Q",
+          "filed": "2026-10-21",
+          "accn": "0000753308-26-000081"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 1312000000,
+          "form": "10-Q",
+          "filed": "2026-10-21",
+          "accn": "0000753308-26-000081"
+        }
+      ]
+    },
+    "0001326160": {
+      "us-gaap:NetIncomeLoss": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 1565000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001326160-26-000051"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 1421000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001326160-26-000051"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 4207000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001326160-26-000051"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 3784000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001326160-26-000051"
+        }
+      ],
+      "us-gaap:NetCashProvidedByUsedInOperatingActivities": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 7889000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001326160-26-000051"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 8672000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001326160-26-000051"
+        }
+      ],
+      "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 12566000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001326160-26-000051"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 9881000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001326160-26-000051"
+        }
+      ],
+      "us-gaap:ProceedsFromIssuanceOfLongTermDebt": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 9554000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001326160-26-000051"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 9432000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001326160-26-000051"
+        }
+      ],
+      "us-gaap:ProceedsFromIssuanceOfCommonStock": [
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 16000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001326160-26-000051"
+        }
+      ],
+      "us-gaap:RepaymentsOfLongTermDebt": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 6412000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001326160-26-000051"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 4626000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001326160-26-000051"
+        }
+      ],
+      "us-gaap:PaymentsOfOrdinaryDividends": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 2555000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001326160-26-000051"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 2455000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001326160-26-000051"
+        }
+      ],
+      "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 195000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001326160-26-000051"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 318000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001326160-26-000051"
+        }
+      ]
+    },
+    "0000092122": {
+      "us-gaap:Revenues": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 8843000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000092122-26-000069"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 7823000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000092122-26-000069"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 24218000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000092122-26-000069"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 22572000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000092122-26-000069"
+        }
+      ],
+      "us-gaap:NetIncomeLoss": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 2046000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000092122-26-000069"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 1711000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000092122-26-000069"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 4577000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000092122-26-000069"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 3925000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000092122-26-000069"
+        }
+      ],
+      "us-gaap:NetCashProvidedByUsedInOperatingActivities": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 7880000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000092122-26-000069"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 7205000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000092122-26-000069"
+        }
+      ],
+      "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 10200000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000092122-26-000069"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 8702000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000092122-26-000069"
+        }
+      ],
+      "us-gaap:ProceedsFromIssuanceOfCommonStock": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 3841000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000092122-26-000069"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 90000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000092122-26-000069"
+        }
+      ],
+      "us-gaap:PaymentsOfDividendsCommonStock": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 2399000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000092122-26-000069"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 2254000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000092122-26-000069"
+        }
+      ],
+      "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 105000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000092122-26-000069"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 2241000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000092122-26-000069"
+        }
+      ]
+    },
+    "0001048911": {
+      "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 22855000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001048911-26-000131"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 20432000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001048911-26-000131"
+        },
+        {
+          "start": "2026-06-01",
+          "end": "2026-09-30",
+          "val": 30642000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001048911-26-000131"
+        },
+        {
+          "start": "2025-06-01",
+          "end": "2025-09-30",
+          "val": 26894000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001048911-26-000131"
+        },
+        {
+          "start": "2026-06-01",
+          "end": "2026-06-30",
+          "val": 7787000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001048911-26-000131"
+        },
+        {
+          "start": "2025-06-01",
+          "end": "2025-06-30",
+          "val": 6462000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001048911-26-000131"
+        }
+      ],
+      "us-gaap:NetIncomeLoss": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 290000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001048911-26-000131"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 920000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001048911-26-000131"
+        },
+        {
+          "start": "2026-06-01",
+          "end": "2026-09-30",
+          "val": 5331000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001048911-26-000131"
+        },
+        {
+          "start": "2025-06-01",
+          "end": "2025-09-30",
+          "val": 1137000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001048911-26-000131"
+        },
+        {
+          "start": "2026-06-01",
+          "end": "2026-06-30",
+          "val": 5041000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001048911-26-000131"
+        },
+        {
+          "start": "2025-06-01",
+          "end": "2025-06-30",
+          "val": 217000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001048911-26-000131"
+        }
+      ],
+      "us-gaap:NetCashProvidedByUsedInOperatingActivities": [
+        {
+          "start": "2026-06-01",
+          "end": "2026-09-30",
+          "val": 2496000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001048911-26-000131"
+        },
+        {
+          "start": "2025-06-01",
+          "end": "2025-09-30",
+          "val": 2488000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001048911-26-000131"
+        }
+      ],
+      "us-gaap:PaymentsToAcquireProductiveAssets": [
+        {
+          "start": "2026-06-01",
+          "end": "2026-09-30",
+          "val": 1035000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001048911-26-000131"
+        },
+        {
+          "start": "2025-06-01",
+          "end": "2025-09-30",
+          "val": 815000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001048911-26-000131"
+        }
+      ],
+      "us-gaap:PaymentsOfDividends": [
+        {
+          "start": "2026-06-01",
+          "end": "2026-09-30",
+          "val": 292000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001048911-26-000131"
+        },
+        {
+          "start": "2025-06-01",
+          "end": "2025-09-30",
+          "val": 345000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001048911-26-000131"
+        }
+      ],
+      "us-gaap:PaymentsForRepurchaseOfCommonStock": [
+        {
+          "start": "2026-06-01",
+          "end": "2026-09-30",
+          "val": 2000000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001048911-26-000131"
+        },
+        {
+          "start": "2025-06-01",
+          "end": "2025-09-30",
+          "val": 776000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001048911-26-000131"
+        }
+      ],
+      "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect": [
+        {
+          "start": "2026-06-01",
+          "end": "2026-09-30",
+          "val": -5350000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001048911-26-000131"
+        },
+        {
+          "start": "2025-06-01",
+          "end": "2025-09-30",
+          "val": 960000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001048911-26-000131"
+        }
+      ],
+      "us-gaap:AllocatedShareBasedCompensationExpense": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 37000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001048911-26-000131"
+        },
+        {
+          "start": "2026-06-01",
+          "end": "2026-09-30",
+          "val": 97000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001048911-26-000131"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 41000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001048911-26-000131"
+        },
+        {
+          "start": "2025-06-01",
+          "end": "2025-09-30",
+          "val": 70000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001048911-26-000131"
+        }
+      ]
+    },
+    "0001004980": {
+      "us-gaap:Revenues": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 6188000000,
+          "form": "10-Q",
+          "filed": "2026-10-22",
+          "accn": "0001004980-26-000055"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 6250000000,
+          "form": "10-Q",
+          "filed": "2026-10-22",
+          "accn": "0001004980-26-000055"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 18971000000,
+          "form": "10-Q",
+          "filed": "2026-10-22",
+          "accn": "0001004980-26-000055"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 18131000000,
+          "form": "10-Q",
+          "filed": "2026-10-22",
+          "accn": "0001004980-26-000055"
+        }
+      ],
+      "us-gaap:NetCashProvidedByUsedInOperatingActivities": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 5840000000,
+          "form": "10-Q",
+          "filed": "2026-10-22",
+          "accn": "0001004980-26-000055"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 6756000000,
+          "form": "10-Q",
+          "filed": "2026-10-22",
+          "accn": "0001004980-26-000055"
+        }
+      ],
+      "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 9621000000,
+          "form": "10-Q",
+          "filed": "2026-10-22",
+          "accn": "0001004980-26-000055"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 8631000000,
+          "form": "10-Q",
+          "filed": "2026-10-22",
+          "accn": "0001004980-26-000055"
+        }
+      ],
+      "us-gaap:RepaymentsOfLongTermDebt": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 2269000000,
+          "form": "10-Q",
+          "filed": "2026-10-22",
+          "accn": "0001004980-26-000055"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 1925000000,
+          "form": "10-Q",
+          "filed": "2026-10-22",
+          "accn": "0001004980-26-000055"
+        }
+      ],
+      "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 334000000,
+          "form": "10-Q",
+          "filed": "2026-10-22",
+          "accn": "0001004980-26-000055"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": -441000000,
+          "form": "10-Q",
+          "filed": "2026-10-22",
+          "accn": "0001004980-26-000055"
+        }
+      ]
+    },
+    "0000004904": {
+      "us-gaap:Revenues": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 6832000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0000004904-26-000072"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 6011000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0000004904-26-000072"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 18297000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0000004904-26-000072"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 16561000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0000004904-26-000072"
+        }
+      ],
+      "us-gaap:NetCashProvidedByUsedInOperatingActivities": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 5767000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0000004904-26-000072"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 5131000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0000004904-26-000072"
+        }
+      ],
+      "us-gaap:PaymentsForConstructionInProcess": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 9107000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0000004904-26-000072"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 6001000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0000004904-26-000072"
+        }
+      ],
+      "us-gaap:PaymentsToAcquireProductiveAssets": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 2394000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0000004904-26-000072"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 1657000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0000004904-26-000072"
+        }
+      ],
+      "us-gaap:ProceedsFromIssuanceOfCommonStock": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 417000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0000004904-26-000072"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 187000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0000004904-26-000072"
+        }
+      ],
+      "us-gaap:ProceedsFromIssuanceOfLongTermDebt": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 7026000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0000004904-26-000072"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 6249000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0000004904-26-000072"
+        }
+      ],
+      "us-gaap:RepaymentsOfLongTermDebt": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 1834000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0000004904-26-000072"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 2804000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0000004904-26-000072"
+        }
+      ],
+      "us-gaap:PaymentsOfDividendsCommonStock": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 1558000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0000004904-26-000072"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 1498000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0000004904-26-000072"
+        }
+      ],
+      "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseExcludingExchangeRateEffect": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 239000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0000004904-26-000072"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 861000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0000004904-26-000072"
+        }
+      ],
+      "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 6793000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0000004904-26-000072"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 5963000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0000004904-26-000072"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 18175000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0000004904-26-000072"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 16433000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0000004904-26-000072"
+        }
+      ]
+    },
+    "0001109357": {
+      "us-gaap:Revenues": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 7319000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001109357-26-000095"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 6705000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001109357-26-000095"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 20528000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001109357-26-000095"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 18846000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001109357-26-000095"
+        }
+      ],
+      "us-gaap:NetCashProvidedByUsedInOperatingActivities": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 5404000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001109357-26-000095"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 5010000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001109357-26-000095"
+        }
+      ],
+      "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 6799000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001109357-26-000095"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 6095000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001109357-26-000095"
+        }
+      ],
+      "us-gaap:ProceedsFromIssuanceOfLongTermDebt": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 4425000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001109357-26-000095"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 4925000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001109357-26-000095"
+        }
+      ],
+      "us-gaap:RepaymentsOfLongTermDebt": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 1600000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001109357-26-000095"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 807000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001109357-26-000095"
+        }
+      ],
+      "us-gaap:ProceedsFromIssuanceOfCommonStock": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 483000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001109357-26-000095"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 173000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001109357-26-000095"
+        }
+      ],
+      "us-gaap:PaymentsOfDividendsCommonStock": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 1294000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001109357-26-000095"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 1212000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001109357-26-000095"
+        }
+      ],
+      "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseExcludingExchangeRateEffect": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 919000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001109357-26-000095"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 1159000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001109357-26-000095"
+        }
+      ]
+    },
+    "0000107263": {
+      "us-gaap:Revenues": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 3223000000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000107263-26-000036"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 2923000000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000107263-26-000036"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 9306000000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000107263-26-000036"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 8752000000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000107263-26-000036"
+        }
+      ],
+      "us-gaap:NetIncomeLoss": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 700000000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000107263-26-000036"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 647000000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000107263-26-000036"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 2392000000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000107263-26-000036"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 1884000000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000107263-26-000036"
+        }
+      ],
+      "us-gaap:ShareBasedCompensation": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 65000000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000107263-26-000036"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 70000000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000107263-26-000036"
+        }
+      ],
+      "us-gaap:NetCashProvidedByUsedInOperatingActivities": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 4484000000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000107263-26-000036"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 4322000000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000107263-26-000036"
+        }
+      ],
+      "us-gaap:ProceedsFromIssuanceOfLongTermDebt": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 5538000000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000107263-26-000036"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 2994000000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000107263-26-000036"
+        }
+      ],
+      "us-gaap:RepaymentsOfLongTermDebt": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 1137000000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000107263-26-000036"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 1733000000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000107263-26-000036"
+        }
+      ],
+      "us-gaap:ProceedsFromIssuanceOfCommonStock": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 13000000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000107263-26-000036"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 9000000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000107263-26-000036"
+        }
+      ],
+      "us-gaap:PaymentsOfDividendsCommonStock": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 1940000000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000107263-26-000036"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 1832000000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000107263-26-000036"
+        }
+      ],
+      "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 5682000000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000107263-26-000036"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 2938000000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000107263-26-000036"
+        }
+      ],
+      "us-gaap:PaymentsToAcquireBusinessesNetOfCashAcquired": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 2816000000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000107263-26-000036"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 1000000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000107263-26-000036"
+        }
+      ],
+      "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 1693000000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000107263-26-000036"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 10000000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000107263-26-000036"
+        }
+      ],
+      "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 4002000000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000107263-26-000036"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 3491000000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000107263-26-000036"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 12099000000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000107263-26-000036"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 11056000000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000107263-26-000036"
+        }
+      ]
+    },
+    "0000065984": {
+      "us-gaap:Revenues": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 4365168000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000065984-26-000325"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 3812019000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000065984-26-000325"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 11076432000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000065984-26-000325"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 9987742000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000065984-26-000325"
+        }
+      ],
+      "us-gaap:NetIncomeLoss": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 940315000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000065984-26-000325"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 693800000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000065984-26-000325"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 1807838000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000065984-26-000325"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 1522490000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000065984-26-000325"
+        }
+      ],
+      "us-gaap:NetCashProvidedByUsedInOperatingActivities": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 4956687000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000065984-26-000325"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 3932585000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000065984-26-000325"
+        }
+      ],
+      "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 7743362000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000065984-26-000325"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 5557149000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000065984-26-000325"
+        }
+      ],
+      "us-gaap:ProceedsFromIssuanceOfLongTermDebt": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 7656847000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000065984-26-000325"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 4041918000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000065984-26-000325"
+        }
+      ],
+      "us-gaap:ProceedsFromIssuanceOfCommonStock": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 1929629000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000065984-26-000325"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 804631000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000065984-26-000325"
+        }
+      ],
+      "us-gaap:RepaymentsOfLongTermDebt": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 3279359000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000065984-26-000325"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 3029094000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000065984-26-000325"
+        }
+      ],
+      "us-gaap:PaymentsOfDividendsCommonStock": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 884552000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000065984-26-000325"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 784655000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000065984-26-000325"
+        }
+      ],
+      "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 2276124000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000065984-26-000325"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 657266000,
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "accn": "0000065984-26-000325"
+        }
+      ]
+    },
+    "0001045609": {
+      "us-gaap:Revenues": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 2387518000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001193125-26-436160"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 2213881000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001193125-26-436160"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 7110693000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001193125-26-436160"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 6537415000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001193125-26-436160"
+        }
+      ],
+      "us-gaap:NetIncomeLoss": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 817103000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001193125-26-436160"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 764266000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001193125-26-436160"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 2861270000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001193125-26-436160"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 1928448000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001193125-26-436160"
+        }
+      ],
+      "us-gaap:ShareBasedCompensation": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 165744000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001193125-26-436160"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 141654000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001193125-26-436160"
+        }
+      ],
+      "us-gaap:NetCashProvidedByUsedInOperatingActivities": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 4392909000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001193125-26-436160"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 3850198000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001193125-26-436160"
+        }
+      ],
+      "us-gaap:PaymentsToDevelopRealEstateAssets": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 2385518000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001193125-26-436160"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 1958714000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001193125-26-436160"
+        }
+      ],
+      "us-gaap:ProceedsFromIssuanceOfCommonStock": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 2411446000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001193125-26-436160"
+        }
+      ],
+      "us-gaap:PaymentsOfDividends": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 3022429000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001193125-26-436160"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 2822772000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001193125-26-436160"
+        }
+      ],
+      "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 1127850000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001193125-26-436160"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": -132569000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001193125-26-436160"
+        }
+      ]
+    },
+    "0000715957": {
+      "us-gaap:Revenues": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 5617000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001193125-26-440697"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 4527000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001193125-26-440697"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 15116000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001193125-26-440697"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 12413000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001193125-26-440697"
+        }
+      ],
+      "us-gaap:NetIncomeLoss": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 1160000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001193125-26-440697"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 1006000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001193125-26-440697"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 2121000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001193125-26-440697"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 2431000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001193125-26-440697"
+        }
+      ],
+      "us-gaap:NetCashProvidedByUsedInOperatingActivities": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 4688000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001193125-26-440697"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 4374000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001193125-26-440697"
+        }
+      ],
+      "us-gaap:ProceedsFromIssuanceOfLongTermDebt": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 6725000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001193125-26-440697"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 7647000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001193125-26-440697"
+        }
+      ],
+      "us-gaap:RepaymentsOfLongTermDebt": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 1713000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001193125-26-440697"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 972000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001193125-26-440697"
+        }
+      ],
+      "us-gaap:ProceedsFromIssuanceOfCommonStock": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 40000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001193125-26-440697"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 105000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001193125-26-440697"
+        }
+      ],
+      "us-gaap:PaymentsOfDividendsCommonStock": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 1761000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001193125-26-440697"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 1708000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001193125-26-440697"
+        }
+      ],
+      "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 220000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001193125-26-440697"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 701000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001193125-26-440697"
+        }
+      ],
+      "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 5592000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001193125-26-440697"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 4510000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001193125-26-440697"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 15139000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001193125-26-440697"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 12313000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001193125-26-440697"
+        }
+      ],
+      "d:PaymentsToAcquirePropertyPlantAndEquipmentIncludingNuclearFuel": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 8576000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001193125-26-440697"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 9255000000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001193125-26-440697"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "val": 12641000000,
+          "form": "10-K",
+          "filed": "2026-02-23",
+          "accn": "0001193125-26-063120"
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "val": 12198000000,
+          "form": "10-K",
+          "filed": "2026-02-23",
+          "accn": "0001193125-26-063120"
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "val": 10211000000,
+          "form": "10-K",
+          "filed": "2026-02-23",
+          "accn": "0001193125-26-063120"
+        }
+      ]
+    },
+    "0001032208": {
+      "us-gaap:NetIncomeLoss": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 883000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001032208-26-000054"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 95000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001032208-26-000054"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 2717000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001032208-26-000054"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 1485000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001032208-26-000054"
+        }
+      ],
+      "us-gaap:ShareBasedCompensation": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 66000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001032208-26-000054"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 25000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001032208-26-000054"
+        }
+      ],
+      "us-gaap:NetCashProvidedByUsedInOperatingActivities": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 4680000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001032208-26-000054"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 3376000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001032208-26-000054"
+        }
+      ],
+      "us-gaap:PaymentsToAcquireProductiveAssets": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 7327000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001032208-26-000054"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 7201000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001032208-26-000054"
+        }
+      ],
+      "us-gaap:PaymentsOfDividendsCommonStock": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 1245000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001032208-26-000054"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 1195000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001032208-26-000054"
+        }
+      ],
+      "us-gaap:ProceedsFromIssuanceOfCommonStock": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 37000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001032208-26-000054"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 26000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001032208-26-000054"
+        }
+      ],
+      "us-gaap:PaymentsForRepurchaseOfCommonStock": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 21000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001032208-26-000054"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 58000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001032208-26-000054"
+        }
+      ],
+      "us-gaap:ProceedsFromIssuanceOfLongTermDebt": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 11178000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001032208-26-000054"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 8892000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001032208-26-000054"
+        }
+      ],
+      "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": -1448000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001032208-26-000054"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 1436000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001032208-26-000054"
+        }
+      ],
+      "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 3030000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001032208-26-000054"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 2756000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001032208-26-000054"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 9257000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001032208-26-000054"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 9137000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001032208-26-000054"
+        }
+      ]
+    },
+    "0000072741": {
+      "us-gaap:Revenues": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 2978890000,
+          "form": "10-Q",
+          "filed": "2026-11-06",
+          "accn": "0001628280-26-071541"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 3220625000,
+          "form": "10-Q",
+          "filed": "2026-11-06",
+          "accn": "0001628280-26-071541"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 10386443000,
+          "form": "10-Q",
+          "filed": "2026-11-06",
+          "accn": "0001628280-26-071541"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 10177048000,
+          "form": "10-Q",
+          "filed": "2026-11-06",
+          "accn": "0001628280-26-071541"
+        }
+      ],
+      "us-gaap:NetCashProvidedByUsedInOperatingActivities": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 3068307000,
+          "form": "10-Q",
+          "filed": "2026-11-06",
+          "accn": "0001628280-26-071541"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 3197515000,
+          "form": "10-Q",
+          "filed": "2026-11-06",
+          "accn": "0001628280-26-071541"
+        }
+      ],
+      "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 3052619000,
+          "form": "10-Q",
+          "filed": "2026-11-06",
+          "accn": "0001628280-26-071541"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 3175358000,
+          "form": "10-Q",
+          "filed": "2026-11-06",
+          "accn": "0001628280-26-071541"
+        }
+      ],
+      "us-gaap:ProceedsFromIssuanceOfCommonStock": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 19869000,
+          "form": "10-Q",
+          "filed": "2026-11-06",
+          "accn": "0001628280-26-071541"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 465398000,
+          "form": "10-Q",
+          "filed": "2026-11-06",
+          "accn": "0001628280-26-071541"
+        }
+      ],
+      "us-gaap:PaymentsOfDividendsCommonStock": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 871267000,
+          "form": "10-Q",
+          "filed": "2026-11-06",
+          "accn": "0001628280-26-071541"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 816429000,
+          "form": "10-Q",
+          "filed": "2026-11-06",
+          "accn": "0001628280-26-071541"
+        }
+      ],
+      "us-gaap:ProceedsFromIssuanceOfLongTermDebt": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 2679894000,
+          "form": "10-Q",
+          "filed": "2026-11-06",
+          "accn": "0001628280-26-071541"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 2040282000,
+          "form": "10-Q",
+          "filed": "2026-11-06",
+          "accn": "0001628280-26-071541"
+        }
+      ],
+      "us-gaap:RepaymentsOfLongTermDebt": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 2006803000,
+          "form": "10-Q",
+          "filed": "2026-11-06",
+          "accn": "0001628280-26-071541"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 750225000,
+          "form": "10-Q",
+          "filed": "2026-11-06",
+          "accn": "0001628280-26-071541"
+        }
+      ],
+      "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 349138000,
+          "form": "10-Q",
+          "filed": "2026-11-06",
+          "accn": "0001628280-26-071541"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 239420000,
+          "form": "10-Q",
+          "filed": "2026-11-06",
+          "accn": "0001628280-26-071541"
+        }
+      ]
+    },
+    "0001868275": {
+      "us-gaap:Revenues": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 9550000000,
+          "form": "10-Q",
+          "filed": "2026-11-09",
+          "accn": "0001868275-26-000119"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 6570000000,
+          "form": "10-Q",
+          "filed": "2026-11-09",
+          "accn": "0001868275-26-000119"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 28176000000,
+          "form": "10-Q",
+          "filed": "2026-11-09",
+          "accn": "0001868275-26-000119"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 19459000000,
+          "form": "10-Q",
+          "filed": "2026-11-09",
+          "accn": "0001868275-26-000119"
+        }
+      ],
+      "us-gaap:NetIncomeLoss": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 1835000000,
+          "form": "10-Q",
+          "filed": "2026-11-09",
+          "accn": "0001868275-26-000119"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 930000000,
+          "form": "10-Q",
+          "filed": "2026-11-09",
+          "accn": "0001868275-26-000119"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 3938000000,
+          "form": "10-Q",
+          "filed": "2026-11-09",
+          "accn": "0001868275-26-000119"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 1887000000,
+          "form": "10-Q",
+          "filed": "2026-11-09",
+          "accn": "0001868275-26-000119"
+        }
+      ],
+      "us-gaap:NetCashProvidedByUsedInOperatingActivities": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 4979000000,
+          "form": "10-Q",
+          "filed": "2026-11-09",
+          "accn": "0001868275-26-000119"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 3432000000,
+          "form": "10-Q",
+          "filed": "2026-11-09",
+          "accn": "0001868275-26-000119"
+        }
+      ],
+      "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 3461000000,
+          "form": "10-Q",
+          "filed": "2026-11-09",
+          "accn": "0001868275-26-000119"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 1963000000,
+          "form": "10-Q",
+          "filed": "2026-11-09",
+          "accn": "0001868275-26-000119"
+        }
+      ],
+      "us-gaap:PaymentsToAcquireBusinessesNetOfCashAcquired": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 2537000000,
+          "form": "10-Q",
+          "filed": "2026-11-09",
+          "accn": "0001868275-26-000119"
+        }
+      ],
+      "us-gaap:ProceedsFromIssuanceOfLongTermDebt": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 5001000000,
+          "form": "10-Q",
+          "filed": "2026-11-09",
+          "accn": "0001868275-26-000119"
+        }
+      ],
+      "us-gaap:RepaymentsOfLongTermDebt": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 5460000000,
+          "form": "10-Q",
+          "filed": "2026-11-09",
+          "accn": "0001868275-26-000119"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 1036000000,
+          "form": "10-Q",
+          "filed": "2026-11-09",
+          "accn": "0001868275-26-000119"
+        }
+      ],
+      "us-gaap:PaymentsOfDividendsCommonStock": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 459000000,
+          "form": "10-Q",
+          "filed": "2026-11-09",
+          "accn": "0001868275-26-000119"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 365000000,
+          "form": "10-Q",
+          "filed": "2026-11-09",
+          "accn": "0001868275-26-000119"
+        }
+      ],
+      "us-gaap:PaymentsForRepurchaseOfCommonStock": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 3001000000,
+          "form": "10-Q",
+          "filed": "2026-11-09",
+          "accn": "0001868275-26-000119"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 400000000,
+          "form": "10-Q",
+          "filed": "2026-11-09",
+          "accn": "0001868275-26-000119"
+        }
+      ],
+      "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseExcludingExchangeRateEffect": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": -2739000000,
+          "form": "10-Q",
+          "filed": "2026-11-09",
+          "accn": "0001868275-26-000119"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 962000000,
+          "form": "10-Q",
+          "filed": "2026-11-09",
+          "accn": "0001868275-26-000119"
+        }
+      ],
+      "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 6776000000,
+          "form": "10-Q",
+          "filed": "2026-11-09",
+          "accn": "0001868275-26-000119"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 5703000000,
+          "form": "10-Q",
+          "filed": "2026-11-09",
+          "accn": "0001868275-26-000119"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 20160000000,
+          "form": "10-Q",
+          "filed": "2026-11-09",
+          "accn": "0001868275-26-000119"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 16969000000,
+          "form": "10-Q",
+          "filed": "2026-11-09",
+          "accn": "0001868275-26-000119"
+        }
+      ]
+    },
+    "0000745732": {
+      "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax": [
+        {
+          "start": "2026-08-02",
+          "end": "2026-10-31",
+          "val": 6255954000,
+          "form": "10-Q",
+          "filed": "2026-12-07",
+          "accn": "0000745732-26-000050"
+        },
+        {
+          "start": "2025-08-03",
+          "end": "2025-11-01",
+          "val": 5600946000,
+          "form": "10-Q",
+          "filed": "2026-12-07",
+          "accn": "0000745732-26-000050"
+        },
+        {
+          "start": "2026-02-01",
+          "end": "2026-10-31",
+          "val": 18531316000,
+          "form": "10-Q",
+          "filed": "2026-12-07",
+          "accn": "0000745732-26-000050"
+        },
+        {
+          "start": "2025-02-02",
+          "end": "2025-11-01",
+          "val": 16115069000,
+          "form": "10-Q",
+          "filed": "2026-12-07",
+          "accn": "0000745732-26-000050"
+        }
+      ],
+      "us-gaap:NetIncomeLoss": [
+        {
+          "start": "2026-08-02",
+          "end": "2026-10-31",
+          "val": 606321000,
+          "form": "10-Q",
+          "filed": "2026-12-07",
+          "accn": "0000745732-26-000050"
+        },
+        {
+          "start": "2025-08-03",
+          "end": "2025-11-01",
+          "val": 511935000,
+          "form": "10-Q",
+          "filed": "2026-12-07",
+          "accn": "0000745732-26-000050"
+        },
+        {
+          "start": "2026-02-01",
+          "end": "2026-10-31",
+          "val": 2107584000,
+          "form": "10-Q",
+          "filed": "2026-12-07",
+          "accn": "0000745732-26-000050"
+        },
+        {
+          "start": "2025-02-02",
+          "end": "2025-11-01",
+          "val": 1499179000,
+          "form": "10-Q",
+          "filed": "2026-12-07",
+          "accn": "0000745732-26-000050"
+        },
+        {
+          "start": "2026-02-01",
+          "end": "2026-05-02",
+          "val": 649964000,
+          "form": "10-Q",
+          "filed": "2026-12-07",
+          "accn": "0000745732-26-000050"
+        },
+        {
+          "start": "2026-05-03",
+          "end": "2026-08-01",
+          "val": 851299000,
+          "form": "10-Q",
+          "filed": "2026-12-07",
+          "accn": "0000745732-26-000050"
+        },
+        {
+          "start": "2025-02-02",
+          "end": "2025-05-03",
+          "val": 479249000,
+          "form": "10-Q",
+          "filed": "2026-12-07",
+          "accn": "0000745732-26-000050"
+        },
+        {
+          "start": "2025-05-04",
+          "end": "2025-08-02",
+          "val": 507995000,
+          "form": "10-Q",
+          "filed": "2026-12-07",
+          "accn": "0000745732-26-000050"
+        }
+      ],
+      "us-gaap:ShareBasedCompensation": [
+        {
+          "start": "2026-02-01",
+          "end": "2026-10-31",
+          "val": 150820000,
+          "form": "10-Q",
+          "filed": "2026-12-07",
+          "accn": "0000745732-26-000050"
+        },
+        {
+          "start": "2025-02-02",
+          "end": "2025-11-01",
+          "val": 128182000,
+          "form": "10-Q",
+          "filed": "2026-12-07",
+          "accn": "0000745732-26-000050"
+        },
+        {
+          "start": "2026-08-02",
+          "end": "2026-10-31",
+          "val": 44443000,
+          "form": "10-Q",
+          "filed": "2026-12-07",
+          "accn": "0000745732-26-000050"
+        },
+        {
+          "start": "2025-08-03",
+          "end": "2025-11-01",
+          "val": 44943000,
+          "form": "10-Q",
+          "filed": "2026-12-07",
+          "accn": "0000745732-26-000050"
+        }
+      ],
+      "us-gaap:NetCashProvidedByUsedInOperatingActivities": [
+        {
+          "start": "2026-02-01",
+          "end": "2026-10-31",
+          "val": 2382553000,
+          "form": "10-Q",
+          "filed": "2026-12-07",
+          "accn": "0000745732-26-000050"
+        },
+        {
+          "start": "2025-02-02",
+          "end": "2025-11-01",
+          "val": 1905165000,
+          "form": "10-Q",
+          "filed": "2026-12-07",
+          "accn": "0000745732-26-000050"
+        }
+      ],
+      "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment": [
+        {
+          "start": "2026-02-01",
+          "end": "2026-10-31",
+          "val": 767649000,
+          "form": "10-Q",
+          "filed": "2026-12-07",
+          "accn": "0000745732-26-000050"
+        },
+        {
+          "start": "2025-02-02",
+          "end": "2025-11-01",
+          "val": 618366000,
+          "form": "10-Q",
+          "filed": "2026-12-07",
+          "accn": "0000745732-26-000050"
+        }
+      ],
+      "us-gaap:PaymentsForRepurchaseOfCommonStock": [
+        {
+          "start": "2026-02-01",
+          "end": "2026-10-31",
+          "val": 956250000,
+          "form": "10-Q",
+          "filed": "2026-12-07",
+          "accn": "0000745732-26-000050"
+        },
+        {
+          "start": "2025-02-02",
+          "end": "2025-11-01",
+          "val": 787521000,
+          "form": "10-Q",
+          "filed": "2026-12-07",
+          "accn": "0000745732-26-000050"
+        }
+      ],
+      "us-gaap:PaymentsOfDividendsCommonStock": [
+        {
+          "start": "2026-02-01",
+          "end": "2026-10-31",
+          "val": 428242000,
+          "form": "10-Q",
+          "filed": "2026-12-07",
+          "accn": "0000745732-26-000050"
+        },
+        {
+          "start": "2025-02-02",
+          "end": "2025-11-01",
+          "val": 397194000,
+          "form": "10-Q",
+          "filed": "2026-12-07",
+          "accn": "0000745732-26-000050"
+        }
+      ],
+      "us-gaap:RepaymentsOfLongTermDebt": [
+        {
+          "start": "2026-02-01",
+          "end": "2026-10-31",
+          "val": 500000000,
+          "form": "10-Q",
+          "filed": "2026-12-07",
+          "accn": "0000745732-26-000050"
+        },
+        {
+          "start": "2025-02-02",
+          "end": "2025-11-01",
+          "val": 700000000,
+          "form": "10-Q",
+          "filed": "2026-12-07",
+          "accn": "0000745732-26-000050"
+        }
+      ],
+      "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect": [
+        {
+          "start": "2026-02-01",
+          "end": "2026-10-31",
+          "val": -412558000,
+          "form": "10-Q",
+          "filed": "2026-12-07",
+          "accn": "0000745732-26-000050"
+        },
+        {
+          "start": "2025-02-02",
+          "end": "2025-11-01",
+          "val": -668327000,
+          "form": "10-Q",
+          "filed": "2026-12-07",
+          "accn": "0000745732-26-000050"
+        }
+      ]
+    },
+    "0001031296": {
+      "us-gaap:Revenues": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 4557000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001031296-26-000144"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 4148000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001031296-26-000144"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 12437000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001031296-26-000144"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 11293000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001031296-26-000144"
+        }
+      ],
+      "us-gaap:NetIncomeLoss": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 557000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001031296-26-000144"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 441000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001031296-26-000144"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 1250000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001031296-26-000144"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 1069000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001031296-26-000144"
+        }
+      ],
+      "us-gaap:NetCashProvidedByUsedInOperatingActivities": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 2058000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001031296-26-000144"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 2564000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001031296-26-000144"
+        }
+      ],
+      "us-gaap:PaymentsToAcquireProductiveAssets": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 4187000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001031296-26-000144"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 3539000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001031296-26-000144"
+        }
+      ],
+      "us-gaap:ProceedsFromIssuanceOfLongTermDebt": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 2575000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001031296-26-000144"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 5925000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001031296-26-000144"
+        }
+      ],
+      "us-gaap:RepaymentsOfLongTermDebt": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 720000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001031296-26-000144"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 2179000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001031296-26-000144"
+        }
+      ],
+      "us-gaap:PaymentsOfDividendsCommonStock": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 795000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001031296-26-000144"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 759000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001031296-26-000144"
+        }
+      ],
+      "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 33000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001031296-26-000144"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 1277000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001031296-26-000144"
+        }
+      ]
+    },
+    "0000831001": {
+      "us-gaap:Revenues": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 23845000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000831001-26-000056"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 22090000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000831001-26-000056"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 73244000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000831001-26-000056"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 65354000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000831001-26-000056"
+        }
+      ],
+      "us-gaap:NetIncomeLoss": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 5245000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000831001-26-000056"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 3752000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000831001-26-000056"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 16861000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000831001-26-000056"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 11835000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000831001-26-000056"
+        }
+      ],
+      "us-gaap:NetCashProvidedByUsedInOperatingActivities": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": -22175000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000831001-26-000056"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": -94187000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000831001-26-000056"
+        }
+      ],
+      "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 4473000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000831001-26-000056"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 4889000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000831001-26-000056"
+        }
+      ],
+      "us-gaap:PaymentsOfDividends": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 4188000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000831001-26-000056"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 4021000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000831001-26-000056"
+        }
+      ],
+      "us-gaap:PaymentsForRepurchaseOfCommonStock": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 13300000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000831001-26-000056"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 8750000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000831001-26-000056"
+        }
+      ],
+      "us-gaap:ProceedsFromIssuanceOfLongTermDebt": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 130299000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000831001-26-000056"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 96296000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000831001-26-000056"
+        }
+      ],
+      "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 5262000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000831001-26-000056"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 71528000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0000831001-26-000056"
+        }
+      ]
+    },
+    "0001163165": {
+      "cop:PaymentToAcquireProductiveAssetsAndInvestments": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 9105000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001163165-26-000045"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 9530000000,
+          "form": "10-Q",
+          "filed": "2026-11-05",
+          "accn": "0001163165-26-000045"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "val": 12553000000,
+          "form": "10-K",
+          "filed": "2026-02-17",
+          "accn": "0001163165-26-000009"
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "val": 12118000000,
+          "form": "10-K",
+          "filed": "2026-02-17",
+          "accn": "0001163165-26-000009"
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "val": 11248000000,
+          "form": "10-K",
+          "filed": "2026-02-17",
+          "accn": "0001163165-26-000009"
+        }
+      ]
+    },
+    "0001534701": {
+      "psx:CapitalExpendituresAndInvestments": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 1988000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001534701-26-000037"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 1551000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001534701-26-000037"
+        },
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 680000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001534701-26-000037"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 541000000,
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "accn": "0001534701-26-000037"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "val": 2233000000,
+          "form": "10-K",
+          "filed": "2026-02-20",
+          "accn": "0001534701-26-000006"
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "val": 1859000000,
+          "form": "10-K",
+          "filed": "2026-02-20",
+          "accn": "0001534701-26-000006"
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "val": 2155000000,
+          "form": "10-K",
+          "filed": "2026-02-20",
+          "accn": "0001534701-26-000006"
+        }
+      ]
+    },
+    "0001067701": {
+      "uri:PaymentsToAcquirePropertySubjectToOrAvailableForOperatingLease": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 4339000000,
+          "form": "10-Q",
+          "filed": "2026-10-21",
+          "accn": "0001067701-26-000034"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 3576000000,
+          "form": "10-Q",
+          "filed": "2026-10-21",
+          "accn": "0001067701-26-000034"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "val": 4149000000,
+          "form": "10-K",
+          "filed": "2026-01-28",
+          "accn": "0001067701-26-000007"
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "val": 3753000000,
+          "form": "10-K",
+          "filed": "2026-01-28",
+          "accn": "0001067701-26-000007"
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "val": 3714000000,
+          "form": "10-K",
+          "filed": "2026-01-28",
+          "accn": "0001067701-26-000007"
+        }
+      ]
+    },
+    "0001567094": {
+      "cnhi:ExpendituresForPropertyPlantAndEquipmentAndIntangibleAssets": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 340000000,
+          "form": "10-Q",
+          "filed": "2026-11-09",
+          "accn": "0001567094-26-000022"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 330000000,
+          "form": "10-Q",
+          "filed": "2026-11-09",
+          "accn": "0001567094-26-000022"
+        },
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 130000000,
+          "form": "10-Q",
+          "filed": "2026-11-09",
+          "accn": "0001567094-26-000022"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 134000000,
+          "form": "10-Q",
+          "filed": "2026-11-09",
+          "accn": "0001567094-26-000022"
+        }
+      ]
+    },
+    "0001144980": {
+      "abg:PaymentstoAcquirePropertyPlantandEquipmentExcludingRealEstate": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 189700000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001144980-26-000112"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "val": 104400000,
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "accn": "0001144980-26-000112"
+        }
+      ]
+    },
+    "0000879764": {
+      "tot:PurchaseOfPropertyPlantAndEquipmentAndIntangibleAssets": [
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "val": 16953000000,
+          "form": "20-F",
+          "filed": "2026-03-27",
+          "accn": "0001104659-26-035876"
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "val": 14909000000,
+          "form": "20-F",
+          "filed": "2026-03-27",
+          "accn": "0001104659-26-035876"
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "val": 17722000000,
+          "form": "20-F",
+          "filed": "2026-03-27",
+          "accn": "0001104659-26-035876"
+        }
+      ]
+    },
+    "0001737806": {
+      "pdd:PaymentsToAcquirePropertyEquipmentAndSoftwareAndIntangibleAssets": [
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "val": 163744000,
+          "form": "20-F",
+          "filed": "2026-04-29",
+          "accn": "0001104659-26-050727"
+        }
+      ]
+    },
+    "0001577552": {
+      "baba:PaymentsToAcquireLandUseRightsPropertyAndEquipment": [
+        {
+          "start": "2025-04-01",
+          "end": "2026-03-31",
+          "val": 18275000000,
+          "form": "20-F",
+          "filed": "2026-05-20",
+          "accn": "0001193125-26-231755"
+        }
+      ]
+    },
+    "0001067491": {
+      "infy:PurchaseOfPropertyPlantAndEquipmentAndIntangiblesClassifiedAsInvestingActivities": [
+        {
+          "start": "2025-04-01",
+          "end": "2026-03-31",
+          "val": 306000000,
+          "form": "20-F",
+          "filed": "2026-06-15",
+          "accn": "0001193125-26-270520"
+        },
+        {
+          "start": "2024-04-01",
+          "end": "2025-03-31",
+          "val": 263000000,
+          "form": "20-F",
+          "filed": "2026-06-15",
+          "accn": "0001193125-26-270520"
+        },
+        {
+          "start": "2023-04-01",
+          "end": "2024-03-31",
+          "val": 266000000,
+          "form": "20-F",
+          "filed": "2026-06-15",
+          "accn": "0001193125-26-270520"
+        }
+      ]
+    },
+    "0000835403": {
+      "deo:PurchaseOfPropertyPlantAndEquipmentAndComputerSoftware": [
+        {
+          "start": "2025-07-01",
+          "end": "2026-06-30",
+          "val": 1197000000,
+          "form": "20-F",
+          "filed": "2026-08-18",
+          "accn": "0001628280-26-057529"
+        },
+        {
+          "start": "2024-07-01",
+          "end": "2025-06-30",
+          "val": 1612000000,
+          "form": "20-F",
+          "filed": "2026-08-18",
+          "accn": "0001628280-26-057529"
+        },
+        {
+          "start": "2023-07-01",
+          "end": "2024-06-30",
+          "val": 1510000000,
+          "form": "20-F",
+          "filed": "2026-08-18",
+          "accn": "0001628280-26-057529"
+        }
+      ]
+    }
+  }
+}
