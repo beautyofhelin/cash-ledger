@@ -139,6 +139,8 @@ function compactCompanyForIndex(rec) {
     entityName: rec.entityName,
     exchange: rec.exchange,
     sic: rec.sic,
+    isReit: rec.isReit || false,
+    capitalSpendingDefinition: rec.capitalSpendingDefinition || null,
     sector: rec.sector,
     isFinancial: rec.isFinancial,
     financialType: rec.financialType,
@@ -292,6 +294,9 @@ async function main() {
       };
 
       const rec = buildCompanyRecord(meta, cf, subs);
+      const capDef = supplements.capitalSpendingDefinitions?.[item.ticker];
+      if (capDef) rec.capitalSpendingDefinition = capDef;
+      rec.isReit = String(item.sic) === "6798";
       if (!rec.ttm || !Number.isFinite(rec.ttm.ocf)) {
         errors.push({ ticker: item.ticker, error: "No valid TTM OCF" });
         continue;
@@ -348,6 +353,28 @@ async function main() {
     };
   }
 
+  // Capital spending aggregate, reported with and without REITs (SIC 6798).
+  // REIT capital spending here includes property acquisitions, so the headline
+  // capital-spending total and ratio use the cohort without REITs.
+  const reitSplit = (list) => {
+    const valid = list.filter(c => c.ttm && c.currency === "USD");
+    const reits = valid.filter(c => c.isReit);
+    const ex = valid.filter(c => !c.isReit);
+    const pack = (rows) => {
+      const m = computeMatchedRatio(rows, c => c.ttm.capex, c => c.ttm.ocf);
+      return { companyCount: rows.length, capex: m.numeratorSum, matchedOcf: m.denominatorSum, capexToOcfPct: m.pct,
+        ocfNet: rows.reduce((a, c) => a + (c.ttm.ocf || 0), 0) };
+    };
+    return {
+      headline: "excludingReits",
+      reitTickers: reits.map(c => c.ticker).sort(),
+      reitDefinition: "For REITs (SIC 6798), capital spending includes cash paid to buy, develop and improve real estate, including property acquisitions shown on the cash-flow statement.",
+      includingReits: pack(valid),
+      excludingReits: pack(ex),
+      reitsOnly: pack(reits),
+    };
+  };
+
   const latestFiled = fullRecords
     .map(c => c.ttm?.latestFiled)
     .filter(Boolean)
@@ -383,6 +410,7 @@ async function main() {
       totalRevisions: compact.reduce((s, c) => s + c.revisionCount, 0),
       // Default Latest 12M total strictly excludes stale filings (< 2026-06-30) and financial institutions
       nonFinancialCurrentTtm: summarizeGroupMatched(nonFinCurrent, "Current non-financial USD filers (period end >= 2026-06-30; excludes SIC 6000-6499)"),
+      reitCapitalSpendingCurrent: reitSplit(nonFinCurrent),
       nonFinancialOlderTtm: summarizeGroupMatched(nonFinOlder, "Annual-only / older non-financial USD filers (period end < 2026-06-30)"),
       financialCurrentTtm: summarizeGroupMatched(finCurrent, "Current banks, brokers & insurers (SIC 6000-6499; period end >= 2026-06-30)"),
       annualTotalsNonFinancial: annualTotals,

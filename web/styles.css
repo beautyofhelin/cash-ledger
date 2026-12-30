@@ -608,6 +608,11 @@ tbody tr:hover { background: #faf6ee; }
   .mast-nav { gap: 12px; font-size: 12.5px; }
 }
 
+@media (min-width: 641px) and (max-width: 960px) {
+  .hero-story { min-height: 0; }
+  .hero-stage { min-height: 0; }
+}
+
 /* DEDICATED PHONE DESIGN (<= 640px) */
 @media (max-width: 640px) {
   .masthead-inner { padding: 9px 14px; }

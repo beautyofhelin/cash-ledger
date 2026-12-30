@@ -212,8 +212,18 @@ function renderHero() {
   });
 
   qs("#hero-caveats").innerHTML =
-    `<strong>Reading these filings honestly:</strong> Not all capital spending is AI — Amazon includes retail warehouses and fulfillment, and all five include maintenance. Cross-company totals are also affected by <strong>finance leases</strong> (e.g., Microsoft data-center leases) and <strong>customer prepayments</strong> (e.g., Oracle cloud commitments). Click any company to inspect its exact <code>FY + YTD − Prior YTD</code> SEC filing arithmetic.`;
+    `<strong>Reading these filings honestly:</strong> Not all capital spending is AI — Amazon includes retail warehouses and fulfillment, and all five include maintenance. Cross-company totals are also affected by <strong>finance leases</strong> (e.g., Microsoft data-center leases) and <strong>customer prepayments</strong> (e.g., Oracle cloud commitments). Click any company to inspect its exact <code>FY + YTD − Prior YTD</code> SEC filing arithmetic. ${CHART_PERIOD_NOTE}`;
 }
+
+// Points 2017..2025 are fiscal years; the last point is the latest 12 months, which overlaps FY2025.
+// Draw that last segment dashed so the two kinds of period are not read as one evenly spaced series.
+function splitLastSegment(series, xAt, yAt, key) {
+  const n = series.length;
+  const solid = series.slice(0, n - 1).map((d, i) => `${xAt(i).toFixed(1)},${yAt(d[key]).toFixed(1)}`).join(" ");
+  const dash = `${xAt(n - 2).toFixed(1)},${yAt(series[n - 2][key]).toFixed(1)} ${xAt(n - 1).toFixed(1)},${yAt(series[n - 1][key]).toFixed(1)}`;
+  return { solid, dash };
+}
+const CHART_PERIOD_NOTE = "2017-2025 are fiscal years; the dashed last segment leads to the latest 12 months, which overlaps fiscal 2025. The five companies close their fiscal years on different dates.";
 
 function buildPhoneCombinedSvg(series) {
   const W = 340, H = 220;
@@ -224,14 +234,16 @@ function buildPhoneCombinedSvg(series) {
   const xAt = i => pad.l + (i / (series.length - 1)) * plotW;
   const yAt = v => pad.t + plotH - (v / maxY) * plotH;
   const grid = [0, 400e9, 800e9].map(v => `<line x1="${pad.l}" y1="${yAt(v)}" x2="${W - pad.r}" y2="${yAt(v)}" stroke="#e7e1d5" /><text x="${pad.l - 6}" y="${yAt(v) + 4}" text-anchor="end" font-size="10" fill="#525960">${v/1e9}B</text>`).join("");
-  const ocfPts = series.map((d, i) => `${xAt(i).toFixed(1)},${yAt(d.ocf).toFixed(1)}`).join(" ");
-  const capPts = series.map((d, i) => `${xAt(i).toFixed(1)},${yAt(d.capex).toFixed(1)}`).join(" ");
+  const ocfSeg = splitLastSegment(series, xAt, yAt, "ocf");
+  const capSeg = splitLastSegment(series, xAt, yAt, "capex");
   const last = series.at(-1);
   return `
     <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Big Five combined 2017 to Latest 12M chart">
       ${grid}
-      <polyline fill="none" stroke="#0f766e" stroke-width="2.8" points="${ocfPts}" />
-      <polyline fill="none" stroke="#c2410c" stroke-width="2.8" points="${capPts}" />
+      <polyline fill="none" stroke="#0f766e" stroke-width="2.8" points="${ocfSeg.solid}" />
+      <polyline fill="none" stroke="#c2410c" stroke-width="2.8" points="${capSeg.solid}" />
+      <polyline fill="none" stroke="#0f766e" stroke-width="2.8" stroke-dasharray="5,4" points="${ocfSeg.dash}" />
+      <polyline fill="none" stroke="#c2410c" stroke-width="2.8" stroke-dasharray="5,4" points="${capSeg.dash}" />
       <circle cx="${xAt(series.length - 1)}" cy="${yAt(last.ocf)}" r="4.5" fill="#0f766e" />
       <circle cx="${xAt(series.length - 1)}" cy="${yAt(last.capex)}" r="4.5" fill="#c2410c" />
       <text x="${xAt(0)}" y="${H - 8}" font-size="10" fill="#525960">2017</text>
@@ -240,7 +252,7 @@ function buildPhoneCombinedSvg(series) {
       <text x="${pad.l + 4}" y="15" font-size="11" font-weight="700" fill="#0f766e">OCF ${fmtUsd(last.ocf, 0)}</text>
       <text x="${W - pad.r}" y="15" text-anchor="end" font-size="11" font-weight="700" fill="#c2410c">Capex ${fmtUsd(last.capex, 0)} (${last.pct.toFixed(1)}%)</text>
     </svg>
-    <div style="font-size:11.5px;color:var(--ink-muted);margin-top:6px;text-align:center">Tap <strong>Each of the Five</strong> above to inspect individual companies</div>
+    <div style="font-size:11.5px;color:var(--ink-muted);margin-top:6px;text-align:center">Tap <strong>Each of the Five</strong> above to inspect individual companies.</div>
   `;
 }
 
@@ -259,8 +271,8 @@ function buildCombinedHeroSvg(series) {
             <text x="${pad.l - 10}" y="${y + 4}" text-anchor="end" font-size="11.5" fill="#525960">$${v / 1e9}B</text>`;
   }).join("");
 
-  const ocfPts = series.map((d, i) => `${xAt(i).toFixed(1)},${yAt(d.ocf).toFixed(1)}`).join(" ");
-  const capPts = series.map((d, i) => `${xAt(i).toFixed(1)},${yAt(d.capex).toFixed(1)}`).join(" ");
+  const ocfSeg = splitLastSegment(series, xAt, yAt, "ocf");
+  const capSeg = splitLastSegment(series, xAt, yAt, "capex");
 
   // Shaded gap between OCF and Capex
   const gapPoly = [
@@ -289,8 +301,10 @@ function buildCombinedHeroSvg(series) {
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Big Five Cloud and Tech Operating Cash Flow versus Capital Spending from 2017 to Latest 12 Months">
       ${gridLines}
       <polygon points="${gapPoly}" fill="#0f766e" fill-opacity="0.09" />
-      <polyline fill="none" stroke="#0f766e" stroke-width="3.2" points="${ocfPts}" />
-      <polyline fill="none" stroke="#c2410c" stroke-width="3.2" points="${capPts}" />
+      <polyline fill="none" stroke="#0f766e" stroke-width="3.2" points="${ocfSeg.solid}" />
+      <polyline fill="none" stroke="#c2410c" stroke-width="3.2" points="${capSeg.solid}" />
+      <polyline fill="none" stroke="#0f766e" stroke-width="3.2" stroke-dasharray="7,5" points="${ocfSeg.dash}" />
+      <polyline fill="none" stroke="#c2410c" stroke-width="3.2" stroke-dasharray="7,5" points="${capSeg.dash}" />
       ${xLabels}
       <!-- 2023->Latest inflection annotation -->
       <line x1="${xAt(6)}" y1="${yAt(series[6].capex) + 5}" x2="${xAt(6)}" y2="${yAt(series[6].capex) + 26}" stroke="#c2410c" stroke-dasharray="3,3" stroke-width="1.2" />
@@ -308,7 +322,7 @@ function buildCombinedHeroSvg(series) {
 
 function buildFiveCompaniesHeroSvg(big5) {
   const W = 1120, H = 310;
-  const pad = { l: 110, r: 170, t: 22, b: 22 };
+  const pad = { l: 110, r: 300, t: 22, b: 22 };
   const plotW = W - pad.l - pad.r;
   const rowH = (H - pad.t - pad.b) / big5.length;
   const maxV = 230e9;
@@ -327,9 +341,9 @@ function buildFiveCompaniesHeroSvg(big5) {
         <text x="${pad.l - 12}" y="${y + 22}" text-anchor="end" font-size="14" font-weight="700" fill="#14171a">${c.ticker}</text>
         <text x="${pad.l - 12}" y="${y + 38}" text-anchor="end" font-size="11" fill="#525960">as of ${c.ttm.asOf}</text>
         <rect x="${pad.l}" y="${y + 8}" width="${ocfW.toFixed(1)}" height="16" rx="3" fill="#0f766e" />
-        <text x="${pad.l + ocfW + 7}" y="${y + 20}" font-size="12" font-weight="600" fill="#0f766e">${fmtUsd(c.ttm.ocf, 1)} OCF</text>
+        <text x="${Math.min(pad.l + ocfW + 7, W - pad.r + 8)}" y="${y + 20}" font-size="12" font-weight="600" fill="#0f766e">${fmtUsd(c.ttm.ocf, 1)} OCF</text>
         <rect x="${pad.l}" y="${y + 28}" width="${capW.toFixed(1)}" height="16" rx="3" fill="${over ? "#991b1b" : "#c2410c"}" />
-        <text x="${pad.l + capW + 7}" y="${y + 40}" font-size="12" font-weight="700" fill="${over ? "#991b1b" : "#c2410c"}">${fmtUsd(c.ttm.capex, 1)} Capex</text>
+        <text x="${Math.min(pad.l + capW + 7, W - pad.r + 8)}" y="${y + 40}" font-size="12" font-weight="700" fill="${over ? "#991b1b" : "#c2410c"}">${fmtUsd(c.ttm.capex, 1)} Capex</text>
         <text x="${W - 10}" y="${y + 30}" text-anchor="end" font-size="12.5" font-weight="700" fill="${over ? "#991b1b" : "#14171a"}">${p17}% → ${c.ttm.capexToOcfPct}% of OCF</text>
       </g>
     `;
@@ -357,7 +371,12 @@ function renderWorkspace() {
 
   // Matched-set KPIs
   const totalOcf = rows.reduce((s, r) => s + (r.m.ocf || 0), 0);
-  const capM = matchedRatio(rows, r => r.m.capex, r => r.m.ocf);
+  const negOcf = rows.filter(r => (r.m.ocf || 0) < 0);
+  const posOcf = totalOcf - negOcf.reduce((s, r) => s + r.m.ocf, 0);
+  const reitRows = rows.filter(r => r.c.isReit);
+  const capRows = reitRows.length ? rows.filter(r => !r.c.isReit) : rows;
+  const capM = matchedRatio(capRows, r => r.m.capex, r => r.m.ocf);
+  const capAll = matchedRatio(rows, r => r.m.capex, r => r.m.ocf);
   const sbcM = matchedRatio(rows, r => r.m.sbc, r => r.m.ocf);
   const buyM = matchedRatio(rows, r => r.m.buybacks, r => r.m.ocf);
 
@@ -365,12 +384,12 @@ function renderWorkspace() {
     <div class="kpi-card">
       <div class="kpi-label">Operating Cash Flow</div>
       <div class="kpi-val" style="color:var(--ocf)">${fmtUsd(totalOcf)}</div>
-      <div class="kpi-sub">${rows.length} companies in selected cohort</div>
+      <div class="kpi-sub">${rows.length} companies in selected cohort · net of ${negOcf.length} compan${negOcf.length === 1 ? "y" : "ies"} with negative operating cash${negOcf.length ? ` (${fmtUsd(posOcf)} counting only positive values, as in Sources &amp; Uses)` : ""}</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label">Capital Spending (Matched)</div>
+      <div class="kpi-label">Capital Spending (Matched${reitRows.length ? ", excl. REITs" : ""})</div>
       <div class="kpi-val" style="color:var(--capex)">${fmtUsd(capM.num)}</div>
-      <div class="kpi-sub"><strong>${capM.pct != null ? capM.pct.toFixed(1) + "%" : "—"}</strong> of matched OCF (${capM.matched}/${capM.total} reported; ${capM.missing} not reported)</div>
+      <div class="kpi-sub"><strong>${capM.pct != null ? capM.pct.toFixed(1) + "%" : "—"}</strong> of matched OCF (${capM.matched}/${capM.total} reported; ${capM.missing} not extracted)${reitRows.length ? `<br/>Including ${reitRows.length} REITs (${reitRows.map(r => esc(r.c.ticker)).sort().join(", ")}): ${fmtUsd(capAll.num)}, ${capAll.pct.toFixed(1)}% of matched OCF. REIT capital spending includes property acquisitions.` : ""}</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">Stock-Based Pay (Matched)</div>
@@ -418,7 +437,7 @@ function renderSourcesUses(rows) {
     ["Other Sources (investing / FX / working items)", aggSrc.other, "#6b7280"],
   ];
   const useItems = [
-    ["Capital Spending (maintenance + growth)", aggUse.capex, "var(--capex)"],
+    [suRows.some(r => r.c.isReit) ? "Capital Spending (maintenance + growth, incl. REIT property acquisitions)" : "Capital Spending (maintenance + growth)", aggUse.capex, "var(--capex)"],
     ["Share Buybacks", aggUse.buybacks, "var(--buyback)"],
     ["Debt Repaid", aggUse.debtRepaid, "#334155"],
     ["Dividends Paid", aggUse.dividends, "#0d9488"],
@@ -548,7 +567,7 @@ function renderCashMap(rows) {
         <span class="swatch" style="background:#d97706;margin-left:8px"></span>30–60%
         <span class="swatch" style="background:#c2410c;margin-left:8px"></span>60–100%
         <span class="swatch" style="background:#991b1b;margin-left:8px"></span>&gt;100% (deficit)
-        <span class="swatch" style="background:#d6d3cb;margin-left:8px"></span>Not reported (not zero)
+        <span class="swatch" style="background:#d6d3cb;margin-left:8px"></span>Not extracted (not zero)
       </p>
       <svg class="map-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cash Territory Map">${rects}</svg>
     </div>
@@ -612,8 +631,8 @@ function renderLedger(rows) {
               <td>${esc(c.sector)}</td>
               <td class="num">${esc(m.asOf)}</td>
               <td class="num-col">${fmtUsdOrMissing(m.ocf)}</td>
-              <td class="num-col">${fmtUsdOrMissing(m.capex)}</td>
-              <td class="num-col">${m.capexPct != null ? `<span class="${m.capexPct > 100 ? "badge-tag badge-deficit" : ""}">${m.capexPct.toFixed(1)}%</span>` : '<span class="badge-missing">Not reported</span>'}</td>
+              <td class="num-col">${m.capex != null ? fmtUsd(m.capex) : '<span class="badge-missing">Not extracted</span>'}</td>
+              <td class="num-col">${m.capexPct != null ? `<span class="${m.capexPct > 100 ? "badge-tag badge-deficit" : ""}">${m.capexPct.toFixed(1)}%</span>` : '<span class="badge-missing">Not extracted</span>'}</td>
               <td class="num-col">${fmtUsdOrMissing(m.sbc)}</td>
               <td class="num-col">${fmtUsdOrMissing(m.buybacks)}</td>
             </tr>
@@ -716,7 +735,9 @@ function renderMethod() {
       <h3>Methodology &amp; Accounting Rules</h3>
       <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.6">
         <li><strong>Universe:</strong> Large US-listed public companies (NYSE &amp; Nasdaq Large Accelerated Filers, top 300 by annual revenue union top 250 by operating cash flow, excluding non-operating trusts/vehicles such as GBTC, BIPH, and BBUC). Use the <em>US Domestic</em> cohort filter to view 10-K/10-Q filers only.</li>
-        <li><strong>Matched-Set Ratios:</strong> Every aggregate ratio (Capital Spending / OCF, Stock Pay / OCF, Buybacks / OCF) sums the numerator and denominator strictly over companies reporting <em>both</em> metrics. Missing values are labeled <em>Not reported</em> and never treated as zero.</li>
+        <li><strong>Matched-Set Ratios:</strong> Every aggregate ratio (Capital Spending / OCF, Stock Pay / OCF, Buybacks / OCF) sums the numerator and denominator strictly over companies reporting <em>both</em> metrics. Missing capital spending is labeled <em>Not extracted</em>, which means this dataset did not recover the figure, not that the company failed to report it. Other missing values are labeled <em>Not reported</em>. Neither is treated as zero.</li>
+        <li><strong>REITs:</strong> For American Tower, Prologis, Simon Property Group, Equinix and Realty Income, capital spending includes cash paid to buy, develop and improve real estate, including property acquisitions shown on the cash-flow statement. The headline capital-spending total and ratio leave these five out; the card also shows the total with them included.</li>
+        <li><strong>Two Operating Cash Totals:</strong> The Operating Cash Flow card shows the net total, after companies with negative operating cash. Sources &amp; Uses shows positive operating cash only and lists negative operating cash separately as deficits.</li>
         <li><strong>Maximum Age Cutoff (${idx.maxLatestAgeCutoff}):</strong> The default Latest 12M total includes only filings with period end on or after <strong>${idx.maxLatestAgeCutoff}</strong>. Older annual-only filers (primarily foreign 20-F issuers) are shown in their own separate cohort.</li>
         <li><strong>Sources &amp; Uses Reconciliation:</strong> Every company's Sources &amp; Uses balance reconciles to its SEC-reported net change in cash, with an explicit <em>Other</em> residual.</li>
         <li><strong>Banks &amp; Insurers (SIC 6000–6499):</strong> Separated from non-financials because operating cash flow includes customer deposits, loans, and trading inventories.</li>
@@ -799,7 +820,7 @@ function renderShareCard(rec) {
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Capital Spending (12M)</div>
-          <div class="kpi-val" style="color:${over ? "var(--deficit)" : "var(--capex)"}">${fmtUsdOrMissing(t.capex)}</div>
+          <div class="kpi-val" style="color:${over ? "var(--deficit)" : "var(--capex)"}">${t.capex != null ? fmtUsd(t.capex) : '<span class="badge-missing">Not extracted</span>'}</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Capex / Operating Cash</div>
@@ -816,11 +837,13 @@ function renderShareCard(rec) {
 
 function renderFullDossier(rec) {
   const t = rec.ttm;
+  const capDef = rec.capitalSpendingDefinition;
+  const capDefHtml = capDef ? `<div class="arith-row" style="font-size:13px"><strong>What capital spending covers${rec.isReit ? " (REIT)" : ""}:</strong> ${esc(capDef.definition)}</div>` : (rec.isReit ? `<div class="arith-row" style="font-size:13px"><strong>REIT:</strong> capital spending includes property acquisitions and is left out of the headline capital-spending total.</div>` : "");
   const arithHtml = ["ocf", "capex"].map(m => {
     const prov = t.provenance?.[m];
     const label = m === "ocf" ? "Operating Cash Flow" : "Capital Spending";
     if (!prov || !prov.sources?.length) {
-      return `<div class="arith-row"><strong>${label}:</strong> <span class="badge-missing">Not reported in standard or mapped XBRL tags</span></div>`;
+      return `<div class="arith-row"><strong>${label}:</strong> <span class="badge-missing">${m === "capex" ? "Not extracted" : "Not reported in standard or mapped XBRL tags"}</span></div>`;
     }
     if (prov.sources.length === 3) {
       const [fy, cur, pri] = prov.sources;
@@ -882,6 +905,7 @@ function renderFullDossier(rec) {
         SEC Filing Arithmetic (Click any pill to open the official filing)
       </div>
       ${arithHtml}
+      ${capDefHtml}
     </div>
     <div class="card" style="margin-bottom:14px">
       <h3 style="font-size:16px">Reconciled Sources &amp; Uses (Latest 12M)</h3>
@@ -906,7 +930,7 @@ function renderFullDossier(rec) {
               <td><strong>FY ${a.year}</strong></td>
               <td class="num">${esc(a.fyEnd)}</td>
               <td class="num-col">${fmtUsdOrMissing(a.ocf)}</td>
-              <td class="num-col">${fmtUsdOrMissing(a.capex)}</td>
+              <td class="num-col">${a.capex != null ? fmtUsd(a.capex) : '<span class="badge-missing">Not extracted</span>'}</td>
               <td class="num-col">${fmtPct(a.capexToOcfPct)}</td>
               <td class="num-col">${fmtUsdOrMissing(a.sbc)}</td>
               <td class="num-col">${fmtUsdOrMissing(a.buybacks)}</td>
