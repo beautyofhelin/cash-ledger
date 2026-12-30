@@ -34,6 +34,7 @@ test("Every number in the README is computed from web/data", () => {
   const o = sum(five, c => c.ttm.ocf), c = sum(five, c => c.ttm.capex);
   const amzn = byTicker.get("AMZN").ttm, orcl = byTicker.get("ORCL").ttm, aapl = byTicker.get("AAPL").ttm;
   const ex = capStats(cur.filter(x => !x.isReit)), inc = capStats(cur);
+  const rest5 = cur.filter(x => !x.isReit && !five.includes(x) && x.ttm.capex != null);
   const server = read("cli/serve.mjs");
   const port = server.match(/process\.env\.PORT \|\| (\d+)/)[1];
 
@@ -44,7 +45,7 @@ test("Every number in the README is computed from web/data", () => {
     ["Over their latest 12 months that jumped to " + P(100 * c / o) + " (" + B(c) + " out of " + B(o) + ")."],
     ["They brought in about " + (o / o17).toFixed(1) + " times as much operating cash as in 2017, but only " + B(o - c) + " was left after capital spending. In 2017 they had " + B(o17 - c17) + " left."],
     ["Amazon spent " + P(100 * amzn.capex / amzn.ocf) + " of its operating cash, leaving it " + B(amzn.capex - amzn.ocf) + " short, and Oracle spent " + P(100 * orcl.capex / orcl.ocf) + ", leaving it " + B(orcl.capex - orcl.ocf) + " short."],
-    ["Across " + ex.n + " current non-financial companies, leaving out real estate investment trusts, capital spending was " + ex.cap + ", or " + ex.pct + " of operating cash. Include those trusts and it's " + inc.cap + ", or " + inc.pct + " across " + inc.n + " companies."],
+    ["Take the big five out, and the other " + rest5.length + " current non-financial companies spent " + B(sum(rest5, x => x.ttm.capex)) + " on capital projects, or " + capStats(rest5).pct + " of their operating cash. With the big five back in, it's " + ex.cap + ", or " + ex.pct + " across " + ex.n + " companies. Both leave out real estate investment trusts; with those included it's " + inc.cap + ", or " + inc.pct + " across " + inc.n + " companies."],
     ["Apple, meanwhile, put " + B(aapl.buybacks) + " into buying back its own shares and only " + B(aapl.capex) + " into capital spending."],
     ["If a company reported zero, you'll see $0."],
     ["The default view covers companies whose latest period ended on or after " + idx.maxLatestAgeCutoff + "."],

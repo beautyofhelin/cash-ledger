@@ -19,7 +19,7 @@ Ever wonder where all that cash from big companies actually goes? The Cash Ledge
 
 **Amazon and Oracle are spending more than their operations bring in.** Amazon spent 127.9% of its operating cash, leaving it $46.9B short, and Oracle spent 184.2%, leaving it $43.2B short.
 
-**Everyone else looks pretty different.** Across 267 current non-financial companies, leaving out real estate investment trusts, capital spending was $1.52T, or 48.3% of operating cash. Include those trusts and it's $1.54T, or 48.6% across 272 companies. Apple, meanwhile, put $86.4B into buying back its own shares and only $9.0B into capital spending.
+**Everyone else looks pretty different.** Take the big five out, and the other 262 current non-financial companies spent $809.7B on capital projects, or 33.5% of their operating cash. With the big five back in, it's $1.52T, or 48.3% across 267 companies. Both leave out real estate investment trusts; with those included it's $1.54T, or 48.6% across 272 companies. Apple, meanwhile, put $86.4B into buying back its own shares and only $9.0B into capital spending.
 
 ## Run it
 
