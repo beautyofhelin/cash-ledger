@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Cash Ledger — US Public Company Cash-Flow, Capex &amp; Dilution Atlas</title>
+  <meta name="description" content="Forensic atlas of operating cash flow, AI capital spending, stock-based compensation, and buyback dilution across 58 major US-listed companies, traced directly to SEC EDGAR XBRL filings." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-top">
+      <div class="masthead-meta">
+        <span class="badge-live">SEC EDGAR PRIMARY FILINGS</span>
+        <span id="asOfDate" class="mono">Loading filings…</span>
+      </div>
+      <div class="masthead-disclaimer">Factual filing data only · Not investment advice</div>
+    </div>
+
+    <div class="masthead-main">
+      <div class="brand-col">
+        <h1 class="brand-title"><a href="#view/atlas" id="brandLink">The Cash Ledger</a></h1>
+        <p class="brand-subtitle">
+          Operating cash flow vs. capital spending, stock-based pay, and buybacks across 58 US-listed companies — every figure linked to its SEC 10-K, 10-Q, or 20-F.
+        </p>
+      </div>
+      <div class="search-wrap">
+        <label for="globalSearch" class="sr-only">Search company or ticker</label>
+        <input id="globalSearch" type="search" placeholder="Search ticker or company (ORCL, AMZN, SNOW…)" autocomplete="off" />
+        <div id="searchDropdown" class="search-dropdown" hidden></div>
+      </div>
+    </div>
+
+    <div class="kpi-ribbon" id="kpiStrip" aria-label="Aggregate US Ledger Metrics"></div>
+    <div class="findings-bar" id="findingsBar" aria-label="Notable filings"></div>
+
+    <nav class="view-nav" aria-label="Ledger Views">
+      <button class="nav-tab active" data-view="atlas">1. Capex &amp; SBC Gravity Atlas</button>
+      <button class="nav-tab" data-view="ledger">2. Forensic Ledger Table</button>
+      <button class="nav-tab" data-view="mirage">3. Buyback Mirage</button>
+      <button class="nav-tab" data-view="revisions">4. Revisions &amp; Method</button>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <!-- VIEW 1: GRAVITY ATLAS -->
+    <section id="view-atlas" class="view-panel active">
+      <div class="atlas-toolbar">
+        <div class="toolbar-left">
+          <button id="playBtn" class="btn-primary" type="button">▶ Play 2017 → TTM</button>
+          <div class="year-slider-wrap">
+            <input id="yearSlider" type="range" min="2017" max="2026" step="1" value="2026" aria-label="Select year" />
+            <span id="yearLabel" class="mono year-badge">TTM (2026)</span>
+          </div>
+        </div>
+        <div class="toolbar-right">
+          <label for="sectorSelect" class="sr-only">Filter sector</label>
+          <select id="sectorSelect" class="sector-select"></select>
+          <button id="hyperOnlyBtn" class="chip" type="button">5 Hyperscalers</button>
+          <label class="trail-toggle"><input id="fullYToggle" type="checkbox" /> Full Y-axis (140%)</label>
+          <label class="trail-toggle"><input id="trailToggle" type="checkbox" checked /> Trails</label>
+        </div>
+      </div>
+
+      <div class="atlas-stage">
+        <svg id="atlasSvg" viewBox="0 0 960 375" role="img" aria-label="Scatter plot of Capex vs SBC as percent of operating cash flow"></svg>
+        <div id="atlasTooltip" class="tooltip" hidden></div>
+      </div>
+
+      <div class="atlas-legend">
+        <span><i class="dot dot-hyper"></i> Hyperscalers &amp; AI</span>
+        <span><i class="dot dot-semi"></i> Semiconductors</span>
+        <span><i class="dot dot-soft"></i> Software &amp; Platforms</span>
+        <span><i class="dot dot-ind"></i> Energy, Health &amp; Consumer</span>
+        <span><i class="dot dot-foreign"></i> Foreign 20-F Filers</span>
+        <span class="legend-note">Bubble size = Operating Cash Flow · Click any bubble for full SEC filing dossier &amp; provenance</span>
+      </div>
+    </section>
+
+    <!-- VIEW 2: FORENSIC LEDGER TABLE -->
+    <section id="view-ledger" class="view-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Forensic Cash-Flow Ledger (Trailing 12 Months)</h2>
+          <p class="panel-desc">
+            Computed directly from primary SEC EDGAR XBRL filings (<code>FY + YTD − prior YTD</code>). Click any row to open the full dossier and exact filing links.
+          </p>
+        </div>
+        <div class="quick-toggles" id="tableToggles">
+          <button class="chip active" data-filter="all">All (58)</button>
+          <button class="chip" data-filter="capex75">Capex &gt; 75% OCF</button>
+          <button class="chip" data-filter="flipNeg">FCF+ flips Neg ex-SBC</button>
+          <button class="chip" data-filter="sbc25">SBC &gt; 25% OCF</button>
+          <button class="chip" data-filter="foreign">Foreign 20-F</button>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="ledger-table" id="ledgerTable">
+          <thead>
+            <tr>
+              <th data-sort="ticker">Company</th>
+              <th data-sort="asOf">As Of</th>
+              <th data-sort="ocf" class="num">OCF</th>
+              <th data-sort="capex" class="num">Capex</th>
+              <th data-sort="capexToOcfPct" class="num">Capex / OCF</th>
+              <th data-sort="fcf" class="num">Traditional FCF</th>
+              <th data-sort="sbc" class="num">SBC</th>
+              <th data-sort="fcfExSbc" class="num">FCF ex-SBC</th>
+              <th data-sort="capexToDaRatio" class="num">Capex / D&amp;A</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VIEW 3: BUYBACK MIRAGE -->
+    <section id="view-mirage" class="view-panel">
+      <div class="panel-header">
+        <div>
+          <h2>The Buyback Mirage (2020 → Latest Filing)</h2>
+          <p class="panel-desc">
+            Cumulative cash spent on share repurchases vs. actual split-adjusted diluted share count change.
+            <em>Note:</em> share count changes reflect employee equity grants (SBC), post-IPO share issuances, convertibles, and stock-funded M&amp;A (e.g. Exxon/Pioneer, Chevron/Hess) — never buybacks alone.
+          </p>
+        </div>
+      </div>
+      <div id="mirageContainer" class="mirage-grid"></div>
+    </section>
+
+    <!-- VIEW 4: REVISIONS & METHOD -->
+    <section id="view-revisions" class="view-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Amended Filings, Quiet Revisions &amp; Methodology</h2>
+          <p class="panel-desc">
+            When a later SEC 10-K, 10-Q, or 10-K/A reports a different figure for the exact same prior period and XBRL tag (by ≥1.5% and ≥$15M), both filings are linked below. Many revisions reflect spin-offs or discontinued-operations reclassifications (e.g. GE), not accounting errors.
+          </p>
+        </div>
+      </div>
+      <div class="method-grid">
+        <article class="method-card">
+          <h3>How Every Number Is Built</h3>
+          <ul>
+            <li><strong>Primary source:</strong> SEC EDGAR <code>companyfacts</code> and <code>submissions</code> JSON APIs. No third-party aggregators or estimates.</li>
+            <li><strong>TTM arithmetic:</strong> When interim 10-Qs follow the latest 10-K, TTM = <code>Latest FY + Current YTD − Prior-Year Same-Length YTD</code>. Standalone quarters are de-cumulated via <code>YTD6 − Q1</code>, <code>YTD9 − YTD6</code>, and <code>FY − YTD9</code>.</li>
+            <li><strong>Stock splits:</strong> Detected purely from comparative prior-period share-count restatements across consecutive SEC filings and chained backward.</li>
+            <li><strong>Foreign filers (20-F):</strong> Displayed in their reported currency (EUR, DKK, USD) using <code>ifrs-full</code> or <code>us-gaap</code> tags, and excluded from USD-summed aggregates.</li>
+            <li><strong>Scope limits:</strong> Deposit-taking commercial banks are excluded because loan/deposit flows distort standard operating cash flow. Omitted line items display <code>—</code> rather than an invented zero.</li>
+          </ul>
+        </article>
+        <article class="method-card">
+          <h3>Reproduce Locally</h3>
+          <pre class="code-box">git clone &lt;repo&gt;
+cd cash-ledger
+npm run build   # fetches SEC EDGAR &amp; rebuilds web/data/ledger.json
+npm test        # runs parser, TTM, split &amp; integrity tests
+npm run serve   # serves web/ on http://127.0.0.1:4189</pre>
+          <p class="small-note">
+            Raw SEC EDGAR downloads are cached in <code>/tmp/cash-ledger-cache</code> with polite pacing (&lt;6 req/sec) and an explicit SEC contact header.
+          </p>
+        </article>
+      </div>
+      <h3 class="subhead">Largest Detected Same-Tag Revisions Across the 58 Filers</h3>
+      <div class="table-scroll">
+        <table class="ledger-table" id="revisionsTable">
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Metric</th>
+              <th>Period</th>
+              <th class="num">Original</th>
+              <th class="num">Revised</th>
+              <th class="num">Change</th>
+              <th>Filings</th>
+            </tr>
+          </thead>
+          <tbody id="revisionsTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- COMPANY DOSSIER VIEW -->
+    <section id="view-company" class="view-panel">
+      <div class="dossier-topbar">
+        <button id="backBtn" class="btn-secondary" type="button">← Back to Atlas</button>
+        <div class="dossier-actions">
+          <button id="copyLinkBtn" class="btn-secondary" type="button">Copy Direct Link</button>
+          <a id="dossierLatestSec" class="btn-primary" href="#" target="_blank" rel="noopener">Open Latest SEC Filing ↗</a>
+        </div>
+      </div>
+      <div id="dossierContent"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>The Cash Ledger</strong> · Built from public U.S. SEC EDGAR XBRL filings ·
+      <span id="footerAsOf">Data as of 2026-12-18</span>
+    </div>
+    <div>
+      For informational and educational research only. Not investment, tax, or legal advice. Always verify against the linked primary SEC filings.
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
