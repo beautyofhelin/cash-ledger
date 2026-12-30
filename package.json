@@ -1,8 +1,8 @@
 {
   "name": "cash-ledger",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
-  "description": "Forensic US public company cash-flow, capex, stock-based compensation, and buyback dilution atlas built directly from SEC EDGAR XBRL filings.",
+  "description": "US public company cash-flow, capital spending, employee stock pay, and buyback explorer built directly from SEC EDGAR XBRL filings.",
   "license": "MIT",
   "scripts": {
     "build": "node cli/build-data.mjs",

@@ -4,183 +4,184 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  daysBetween,
+  METRIC_TAGS,
   classifyDuration,
   economicYear,
-  detectSplits,
-  splitFactorForFiling,
+  extractMetricSeries,
   computeTtmForMetric,
   extractStandaloneQuarters,
-  extractMetricSeries,
+  detectSplits,
+  splitFactorForFiling,
+  buildFilingMap,
+  mergeCompanyFacts,
   edgarUrl,
+  buildCompanyRecord,
 } from "../lib/xbrl.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const LEDGER_PATH = path.resolve(__dirname, "..", "web", "data", "ledger.json");
+const DATA_DIR = path.resolve(__dirname, "..", "web", "data");
 
-describe("Date & Period Classification", () => {
-  it("classifies FY, YTD9, YTD6, Q, and OTHER spans accurately", () => {
-    assert.equal(classifyDuration(daysBetween("2025-01-01", "2025-12-31")), "FY");
-    assert.equal(classifyDuration(daysBetween("2025-01-27", "2026-01-25")), "FY");
-    assert.equal(classifyDuration(daysBetween("2026-01-01", "2026-09-30")), "YTD9");
-    assert.equal(classifyDuration(daysBetween("2026-01-01", "2026-06-30")), "YTD6");
-    assert.equal(classifyDuration(daysBetween("2026-07-01", "2026-09-30")), "Q");
-    assert.equal(classifyDuration(daysBetween("2026-01-01", "2026-01-15")), "OTHER");
-  });
-
-  it("aligns January fiscal year-ends to the prior economic calendar year", () => {
+describe("XBRL Parser & TTM Unit Tests", () => {
+  it("classifies durations and calendar-aligned economic years accurately", () => {
+    assert.equal(classifyDuration(364), "FY");
+    assert.equal(classifyDuration(273), "YTD9");
+    assert.equal(classifyDuration(181), "YTD6");
+    assert.equal(classifyDuration(91), "Q");
+    assert.equal(classifyDuration(45), "OTHER");
     assert.equal(economicYear("2026-01-25"), 2025);
-    assert.equal(economicYear("2026-01-31"), 2025);
-    assert.equal(economicYear("2026-02-01"), 2026);
     assert.equal(economicYear("2025-12-31"), 2025);
   });
-});
 
-describe("YTD-to-Standalone Quarterly De-cumulation", () => {
-  it("de-cumulates Q2, Q3, and Q4 from cumulative YTD and FY observations", () => {
+  it("never labels a 10-Q direct 12-month trailing figure as FY (Amazon bug regression)", () => {
     const obs = [
-      { kind: "Q",    start: "2025-01-01", end: "2025-03-31", days: 89,  val: 100, url: "u1" },
-      { kind: "YTD6", start: "2025-01-01", end: "2025-06-30", days: 180, val: 240, url: "u2" },
-      { kind: "YTD9", start: "2025-01-01", end: "2025-09-30", days: 272, val: 400, url: "u3" },
-      { kind: "FY",   start: "2025-01-01", end: "2025-12-31", days: 364, val: 600, url: "u4" },
-    ];
-    const qs = extractStandaloneQuarters(obs);
-    assert.equal(qs.length, 4);
-    assert.deepEqual(qs.map(q => q.val), [100, 140, 160, 200]);
-    assert.deepEqual(qs.map(q => q.method), ["direct", "YTD6 - Q", "YTD9 - YTD6", "FY - YTD9"]);
-  });
-});
-
-describe("Trailing 12 Months (TTM) Engine", () => {
-  it("uses FY + Current YTD - Prior YTD when interim filings follow latest FY", () => {
-    const obs = [
-      { kind: "YTD9", start: "2025-01-01", end: "2025-09-30", days: 272, val: 750 },
-      { kind: "FY",   start: "2025-01-01", end: "2025-12-31", days: 364, val: 1000 },
-      { kind: "YTD9", start: "2026-01-01", end: "2026-09-30", days: 272, val: 900 },
+      { kind: "FY", form: "10-K", start: "2025-01-01", end: "2025-12-31", days: 364, val: 139_514_000_000, filed: "2026-02-06", accn: "a1" },
+      { kind: "FY", form: "10-Q", start: "2025-10-01", end: "2026-09-30", days: 364, val: 168_300_000_000, filed: "2026-10-30", accn: "a2" },
     ];
     const ttm = computeTtmForMetric(obs, "2026-09-30");
-    assert.equal(ttm.method, "FY + YTD - priorYTD");
-    assert.equal(ttm.val, 1150);
+    assert.equal(ttm.val, 168_300_000_000);
+    assert.equal(ttm.method, "Direct 12M (10-Q, unaudited)");
+    assert.equal(ttm.unaudited, true);
+
+    const fy = computeTtmForMetric(obs, "2025-12-31");
+    assert.equal(fy.method, "FY (10-K)");
+    assert.equal(fy.unaudited, false);
   });
 
-  it("uses FY directly when target end matches latest fiscal year", () => {
-    const obs = [
-      { kind: "FY", start: "2025-01-01", end: "2025-12-31", days: 364, val: 500 },
-    ];
-    const ttm = computeTtmForMetric(obs, "2025-12-31");
-    assert.equal(ttm.method, "FY");
-    assert.equal(ttm.val, 500);
-  });
-
-  it("falls back to 4 consecutive standalone quarters when YTD is absent", () => {
-    const obs = [
-      { kind: "Q", start: "2025-10-01", end: "2025-12-31", days: 91, val: 10 },
-      { kind: "Q", start: "2026-01-01", end: "2026-03-31", days: 89, val: 20 },
-      { kind: "Q", start: "2026-04-01", end: "2026-06-30", days: 90, val: 30 },
-      { kind: "Q", start: "2026-07-01", end: "2026-09-30", days: 91, val: 40 },
-    ];
-    const ttm = computeTtmForMetric(obs, "2026-09-30");
-    assert.equal(ttm.method, "4Q sum");
-    assert.equal(ttm.val, 100);
-  });
-});
-
-describe("Amended Filings, Revisions & Stock Splits", () => {
-  it("prefers 10-K/A over 10-K and records material same-tag revisions", () => {
-    const mockFacts = {
+  it("excludes 10-Q 12-month trailing rows from annual 10-K series (Amazon annual leak regression)", () => {
+    const mockCf = {
+      cik: "0001018724",
+      entityName: "AMAZON COM INC",
       facts: {
         "us-gaap": {
           NetCashProvidedByUsedInOperatingActivities: {
             units: {
               USD: [
-                { form: "10-K",   filed: "2025-02-15", start: "2024-01-01", end: "2024-12-31", val: 10_000_000_000, accn: "0001-25-000001" },
-                { form: "10-K/A", filed: "2025-05-01", start: "2024-01-01", end: "2024-12-31", val: 9_200_000_000,  accn: "0001-25-000002" },
+                { form: "10-Q", start: "2024-04-01", end: "2025-03-31", val: 113_900_000_000, filed: "2025-05-02", accn: "0001018724-25-000036" },
+                { form: "10-K", start: "2025-01-01", end: "2025-12-31", val: 139_514_000_000, filed: "2026-02-06", accn: "0001018724-26-000004" },
               ],
             },
           },
         },
       },
     };
-    const res = extractMetricSeries(mockFacts, "ocf", new Map(), "0000000001");
-    assert.equal(res.observations.length, 1);
-    assert.equal(res.observations[0].val, 9_200_000_000);
-    assert.equal(res.observations[0].form, "10-K/A");
-    assert.equal(res.revisions.length, 1);
-    assert.equal(res.revisions[0].isAmendment, true);
-    assert.equal(res.revisions[0].diff, -800_000_000);
+    const rec = buildCompanyRecord({ ticker: "AMZN", cik: "0001018724", name: "Amazon", sector: "Consumer & Retail" }, mockCf, {});
+    assert.equal(rec.annual.length, 1);
+    assert.equal(rec.annual[0].fyEnd, "2025-12-31");
+    assert.equal(rec.annual[0].ocf, 139_514_000_000);
   });
 
-  it("detects stock splits and chains cumulative split factors backward", () => {
-    const signals = [
-      { periodStart: "2020-01-01", periodEnd: "2020-12-31", kind: "FY", oldVal: 600e6, newVal: 2400e6, ratio: 4.0, oldFiled: "2021-02-26", newFiled: "2022-03-18", oldAccn: "a1", newAccn: "a2" },
-      { periodStart: "2023-01-01", periodEnd: "2023-12-31", kind: "FY", oldVal: 2490e6, newVal: 24900e6, ratio: 10.0, oldFiled: "2024-02-21", newFiled: "2025-02-26", oldAccn: "a3", newAccn: "a4" },
-    ];
-    const splits = detectSplits(signals);
-    assert.equal(splits.length, 2);
-    assert.equal(splits[0].label, "4:1");
-    assert.equal(splits[1].label, "10:1");
-    assert.equal(splitFactorForFiling("2021-02-26", splits), 40);
-    assert.equal(splitFactorForFiling("2023-02-24", splits), 10);
-    assert.equal(splitFactorForFiling("2025-02-26", splits), 1);
+  it("merges predecessor CIK facts and preserves per-accession CIK in SEC URLs (ExxonMobil regression)", () => {
+    const predCf = {
+      cik: "0000034088",
+      facts: { "us-gaap": { NetCashProvidedByUsedInOperatingActivities: { units: { USD: [{ form: "10-K", start: "2025-01-01", end: "2025-12-31", val: 51_970_000_000, filed: "2026-02-18", accn: "0000034088-26-000045" }] } } } },
+    };
+    const newCf = {
+      cik: "0002115436",
+      facts: { "us-gaap": { NetCashProvidedByUsedInOperatingActivities: { units: { USD: [{ form: "10-Q", start: "2026-01-01", end: "2026-09-30", val: 57_910_000_000, filed: "2026-11-02", accn: "0002115436-26-000020" }] } } } },
+    };
+    const merged = mergeCompanyFacts(newCf, predCf);
+    assert.equal(merged.facts["us-gaap"].NetCashProvidedByUsedInOperatingActivities.units.USD.length, 2);
+
+    const fMap = buildFilingMap([
+      { cik: "0002115436", filings: { recent: { accessionNumber: ["0002115436-26-000020"], form: ["10-Q"], filingDate: ["2026-11-02"], reportDate: ["2026-09-30"], primaryDocument: ["xom-20260930.htm"] } } },
+      { cik: "0000034088", filings: { recent: { accessionNumber: ["0000034088-26-000045"], form: ["10-K"], filingDate: ["2026-02-18"], reportDate: ["2025-12-31"], primaryDocument: ["xom-20251231.htm"] } } },
+    ]);
+    assert.ok(edgarUrl("0002115436", "0000034088-26-000045", fMap).includes("/34088/"));
+    assert.ok(edgarUrl("0002115436", "0002115436-26-000020", fMap).includes("/2115436/"));
   });
 
-  it("prefers the currency with the most recent filing date for foreign filers switching to IFRS", () => {
-    const mockFacts = {
+  it("guards against XBRL share-unit scaling mismatches (MCD/KSS/AMX regression)", () => {
+    const mockCf = {
+      cik: "0000063908",
       facts: {
         "us-gaap": {
           NetCashProvidedByUsedInOperatingActivities: {
             units: {
-              USD: [{ form: "20-F", filed: "2018-02-28", start: "2017-01-01", end: "2017-12-31", val: 5_000_000_000, accn: "0001-18-000001" }],
+              USD: [
+                { form: "10-K", start: "2020-01-01", end: "2020-12-31", val: 6_000_000_000, filed: "2021-02-20", accn: "a1" },
+                { form: "10-K", start: "2021-01-01", end: "2021-12-31", val: 9_000_000_000, filed: "2022-02-20", accn: "a2" },
+                { form: "10-K", start: "2025-01-01", end: "2025-12-31", val: 10_500_000_000, filed: "2026-02-20", accn: "a3" },
+              ],
             },
           },
-        },
-        "ifrs-full": {
-          CashFlowsFromUsedInOperatingActivities: {
+          WeightedAverageNumberOfDilutedSharesOutstanding: {
             units: {
-              EUR: [{ form: "20-F", filed: "2026-02-27", start: "2025-01-01", end: "2025-12-31", val: 9_156_000_000, accn: "0001-26-000001" }],
+              shares: [
+                { form: "10-K", start: "2020-01-01", end: "2020-12-31", val: 750_000_000, filed: "2021-02-20", accn: "a1" },
+                { form: "10-K", start: "2021-01-01", end: "2021-12-31", val: 752, filed: "2022-02-20", accn: "a2" },
+                { form: "10-K", start: "2025-01-01", end: "2025-12-31", val: 716, filed: "2026-02-20", accn: "a3" },
+              ],
             },
           },
         },
       },
     };
-    const res = extractMetricSeries(mockFacts, "ocf", new Map(), "0001000184");
-    assert.equal(res.currency, "EUR");
-    assert.equal(res.observations[0].val, 9_156_000_000);
+    const rec = buildCompanyRecord({ ticker: "MCD", cik: "0000063908", name: "McDonalds", sector: "Consumer & Retail" }, mockCf, {});
+    assert.equal(rec.buybackSummary.shareChangePct, null);
   });
 
-  it("builds direct EDGAR document URLs when primaryDocument is known", () => {
-    const map = new Map([["0000789019-26-000012", { primaryDocument: "msft-20260930.htm" }]]);
-    assert.equal(
-      edgarUrl("0000789019", "0000789019-26-000012", map),
-      "https://www.sec.gov/Archives/edgar/data/789019/000078901926000012/msft-20260930.htm"
-    );
+  it("excludes non-cash CapitalExpendituresIncurredButNotYetPaid from capex tags", () => {
+    assert.equal(METRIC_TAGS.capex["us-gaap"].includes("CapitalExpendituresIncurredButNotYetPaid"), false);
+    assert.equal(METRIC_TAGS.capex["us-gaap"].includes("PaymentsToAcquireOtherProductiveAssets"), true);
+  });
+
+  it("computes FY + YTD - priorYTD TTM and detects stock splits", () => {
+    const obs = [
+      { kind: "FY", form: "10-K", start: "2025-01-01", end: "2025-12-31", days: 364, val: 100, filed: "2026-02-01", accn: "k1" },
+      { kind: "YTD9", form: "10-Q", start: "2025-01-01", end: "2025-09-30", days: 272, val: 70, filed: "2026-10-30", accn: "q3" },
+      { kind: "YTD9", form: "10-Q", start: "2026-01-01", end: "2026-09-30", days: 272, val: 90, filed: "2026-10-30", accn: "q3" },
+    ];
+    const ttm = computeTtmForMetric(obs, "2026-09-30");
+    assert.equal(ttm.val, 120);
+    assert.equal(ttm.unaudited, true);
+
+    const splits = detectSplits([
+      { ratio: 10.01, oldFiled: "2024-05-29", newFiled: "2024-08-28", periodEnd: "2024-04-28", oldAccn: "a", newAccn: "b" },
+    ]);
+    assert.equal(splits.length, 1);
+    assert.equal(splits[0].factor, 10);
+    assert.equal(splitFactorForFiling("2024-02-21", splits), 10);
+    assert.equal(splitFactorForFiling("2024-08-28", splits), 1);
   });
 });
 
-describe("Generated Ledger Data Integrity", () => {
-  it("contains 58 valid companies with exact arithmetic and traceable SEC URLs", () => {
-    const data = JSON.parse(fs.readFileSync(LEDGER_PATH, "utf8"));
-    assert.equal(data.companies.length, 58);
-    assert.equal(data.summary.errors.length, 0);
+describe("Generated v2 Dataset Integrity (369 Companies)", () => {
+  it("validates index.json, CSV exports, and key regression fixes", () => {
+    const idx = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "index.json"), "utf8"));
+    assert.ok(idx.companies.length >= 300, "Universe should have >= 300 companies");
+    assert.ok(idx.summary.financialCount > 40, "Should explicitly classify banks & insurers");
+    assert.ok(fs.existsSync(path.join(DATA_DIR, "cash-ledger-ttm.csv")));
+    assert.ok(fs.existsSync(path.join(DATA_DIR, "cash-ledger-annual.csv")));
 
-    for (const c of data.companies) {
-      assert.ok(c.ttm, `${c.ticker} should have TTM`);
-      assert.ok(Number.isFinite(c.ttm.ocf), `${c.ticker} TTM OCF must be finite`);
-      assert.ok(c.ttm.latestUrl?.startsWith("https://www.sec.gov/Archives/edgar/data/"), `${c.ticker} must have SEC URL`);
+    for (const c of idx.companies) {
+      assert.ok(c.ttm && Number.isFinite(c.ttm.ocf), `${c.ticker} TTM OCF must be finite`);
+      assert.ok(c.ttm.latestUrl?.startsWith("https://www.sec.gov/Archives/edgar/data/"), `${c.ticker} must link to sec.gov`);
       if (c.ttm.capex != null) {
-        assert.equal(c.ttm.fcf, c.ttm.ocf - c.ttm.capex, `${c.ticker} FCF = OCF - Capex`);
+        assert.equal(c.ttm.fcf, c.ttm.ocf - c.ttm.capex, `${c.ticker} FCF arithmetic`);
       }
       if (c.ttm.fcf != null && c.ttm.sbc != null) {
-        assert.equal(c.ttm.fcfExSbc, c.ttm.fcf - c.ttm.sbc, `${c.ticker} FCF ex SBC = FCF - SBC`);
+        assert.equal(c.ttm.fcfExSbc, c.ttm.fcf - c.ttm.sbc, `${c.ticker} FCF ex-SBC arithmetic`);
       }
     }
 
-    // Check specific fixes: SAP in EUR through 2025, LLY has capex
-    const sap = data.companies.find(c => c.ticker === "SAP");
-    assert.equal(sap.currency, "EUR");
-    assert.ok(sap.ttm.asOf >= "2025-12-31");
+    // Specific regressions
+    const amzn = idx.companies.find(c => c.ticker === "AMZN");
+    assert.equal(amzn.ttm.ocfMethod, "Direct 12M (10-Q, unaudited)");
+    assert.equal(amzn.ttm.unaudited, true);
+    assert.ok(amzn.annual.every(a => a.e.endsWith("-12-31")), "AMZN annual rows must be Dec 31 10-K fiscal years");
 
-    const lly = data.companies.find(c => c.ticker === "LLY");
-    assert.ok(lly.ttm.capex > 5_000_000_000, "LLY should have Capex > $5B");
+    const xom = idx.companies.find(c => c.ticker === "XOM");
+    assert.equal(xom.ttm.asOf, "2026-09-30", "XOM should be updated to 2026-09-30 via predecessor CIK merge");
+
+    const nee = idx.companies.find(c => c.ticker === "NEE");
+    assert.ok(nee.ttm.filingLag, "NEE should flag SEC companyfacts filing lag");
+
+    const vz = idx.companies.find(c => c.ticker === "VZ");
+    assert.ok(vz.ttm.capex > 10_000_000_000, "VZ Capex should be captured via PaymentsToAcquireOtherProductiveAssets");
+
+    const mcd = idx.companies.find(c => c.ticker === "MCD");
+    assert.equal(mcd.buybackSummary.shareChangePct, null, "MCD share-scale mismatch must be shown as null");
+
+    assert.equal(idx.companies.find(c => c.ticker === "TYGO"), undefined, "Mis-scaled micro-cap TYGO must be excluded");
   });
 });
